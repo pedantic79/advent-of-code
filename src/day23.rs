@@ -15,19 +15,16 @@ use pathfinding::prelude::dijkstra;
 //   #########
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[derive(Default)]
 pub enum Amphipod {
     Amber,
     Bronze,
     Copper,
     Desert,
+    #[default]
     Empty,
 }
 
-impl Default for Amphipod {
-    fn default() -> Self {
-        Self::Empty
-    }
-}
 
 impl Display for Amphipod {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
