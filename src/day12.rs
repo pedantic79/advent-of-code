@@ -1,16 +1,18 @@
-use std::hash::{Hash, Hasher};
+use std::{
+    hash::{Hash, Hasher},
+    sync::LazyLock,
+};
 
 use aoc_runner_derive::{aoc, aoc_generator};
 use nohash_hasher::IntMap;
-use once_cell::sync::Lazy;
 
 // lazy_static! {
 //     static ref START: Cave = Cave::new("start");
 //     static ref END: Cave = Cave::new("end");
 // }
 
-static START: Lazy<Cave> = Lazy::new(|| Cave::new("start"));
-static END: Lazy<Cave> = Lazy::new(|| Cave::new("end"));
+static START: LazyLock<Cave> = LazyLock::new(|| Cave::new("start"));
+static END: LazyLock<Cave> = LazyLock::new(|| Cave::new("end"));
 
 fn is_little(s: &str) -> bool {
     s.bytes().all(|c| c.is_ascii_lowercase())
