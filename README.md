@@ -62,8 +62,9 @@ tests on file changes, or pass a test-name filter such as
 file such as `src/y2026/day02.rs` from [the package template](templates/day.rs),
 makes the module public, and adds a row to the year's table above. Omit the title
 to use `Day N` until the puzzle's title is known, and omit `N` to add the day
-after the latest source file. Recipes use `default_year`; select another year
-with `just year=2019 add-day 3`. To preview the underlying harness changes, run
+after the latest source file. Recipes that work on one year use `default_year`
+unless given `--year` (or `-y`), as in `just add-day 3 --year 2019`; run
+`just --list` to see which. To preview the underlying harness changes, run
 `cargo aoc-harness generate --day N --dry-run`.
 
 ### Adding a year

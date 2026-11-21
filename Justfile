@@ -1,19 +1,19 @@
 _default:
     @just -l
 
-# Event year for year-specific recipes: aoc_lib!'s default_year in src/lib.rs.
-# Override it per command, as in `just year=2019 add-day 3`.
-year := `perl -0777 -ne 'if (/\bdefault_year\s*=\s*([0-9]{4})/) { print $1 } elsif (/\byears\s*=\s*\{\s*([0-9]{4})\s*=>/) { print $1 } elsif (/\byear\s*=\s*([0-9]{4})/) { print $1 }' src/lib.rs 2>/dev/null || true`
+# Event year used when a recipe's --year option is omitted: aoc_lib!'s default_year in src/lib.rs.
+default_year := `perl -0777 -ne 'if (/\bdefault_year\s*=\s*([0-9]{4})/) { print $1 } elsif (/\byears\s*=\s*\{\s*([0-9]{4})\s*=>/) { print $1 } elsif (/\byear\s*=\s*([0-9]{4})/) { print $1 }' src/lib.rs 2>/dev/null || true`
 
-# Generate a day of the event year (default: the day after its latest source file) and add its README row.
+# Generate a day (default: the day after the year's latest source file) and add its README row.
+[arg("year", long="year", short="y", help="Event year")]
 [positional-arguments]
-add-day day="" title="": _ensure-submodule-branches
+add-day day="" title="" year=default_year: _ensure-submodule-branches
     #!/usr/bin/env bash
     set -euo pipefail
 
     year='{{year}}'
     if [[ ! $year =~ ^[0-9]{4}$ ]]; then
-        echo "Expected a four-digit year from default_year in src/lib.rs, or run 'just year=YYYY add-day'" >&2
+        echo "Expected a four-digit year, got '$year'; pass --year YYYY or set default_year in src/lib.rs" >&2
         exit 1
     fi
 
@@ -110,15 +110,20 @@ commit-input:
     git commit -m "$(git status --porcelain | sed 's/A /Add/')"
     git push
 
-samply day part:
+# Profile a day's solver for one part with Samply.
+[arg("year", long="year", short="y", help="Event year")]
+samply day part year=default_year:
     cargo aoc-harness profile --year {{year}} --day {{day}} --part {{part}} --family solver --profiler samply
 
-perf day part:
+# Profile a day's solver for one part with Linux perf.
+[arg("year", long="year", short="y", help="Event year")]
+perf day part year=default_year:
     cargo aoc-harness profile --year {{year}} --day {{day}} --part {{part}} --family solver --profiler perf
 
-# Rerun matching library tests when files change; a day number selects that day of the event year.
+# Rerun matching library tests when files change; a day number selects that day of the year.
+[arg("year", long="year", short="y", help="Event year")]
 [positional-arguments]
-watch-test filter:
+watch-test filter year=default_year:
     #!/usr/bin/env bash
     export AOC_TEST_FILTER="$1"
     if [[ $1 =~ ^(day)?([0-9]{1,2})$ ]]; then
@@ -127,7 +132,9 @@ watch-test filter:
 
     exec cargo watch -x 'test --lib -- --no-capture --test-threads=1 "$AOC_TEST_FILTER"'
 
-wait-get-input day:
+# Wait for the next puzzle unlock, then download that day's input.
+[arg("year", long="year", short="y", help="Event year")]
+wait-get-input day year=default_year:
     caffeinate -disu sleep-progress -u "11:00:04pm" -p
     cargo aoc-harness input --year {{year}} --day {{day}}
     (cd input && git checkout main)
