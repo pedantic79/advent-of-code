@@ -17,7 +17,6 @@ dependencies = [
  "dashmap",
  "indexmap",
  "itertools 0.15.0",
- "lazy_static",
  "nalgebra 0.35.0",
  "nohash-hasher",
  "nom",
@@ -30,7 +29,6 @@ dependencies = [
  "regex",
  "rustc-hash",
  "rustworkx-core",
- "scanf",
  "smallstr",
  "stable-pattern",
  "statistical",
@@ -801,12 +799,6 @@ dependencies = [
  "futures-util",
  "wasm-bindgen",
 ]
-
-[[package]]
-name = "lazy_static"
-version = "1.5.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20870f649af7073d53e38067b2a84312175d56ea15217e1b15bc83506ec50afb"
 
 [[package]]
 name = "libc"
@@ -1613,17 +1605,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
 dependencies = [
  "winapi-util",
-]
-
-[[package]]
-name = "scanf"
-version = "2.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7ea15c9f4f1fec81102446e5b210afbfa2a44263a40cc25e62a49bcf09e945f7"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.9",
 ]
 
 [[package]]
