@@ -263,7 +263,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 Requires Rust 1.94 or newer. Run `cargo test --locked --all-features` to test the
 solutions and shared utilities.
 
-Install the runner with `cargo install aoc-harness-cli --version 0.6.1 --locked`.
+Install the runner with `cargo install aoc-harness-cli --version 0.6.2 --locked`.
 Run these commands from this directory.
 
 ```sh
