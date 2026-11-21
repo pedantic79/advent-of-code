@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use nom::{IResult, Parser, bytes::complete::tag, combinator, sequence::separated_pair};
 
@@ -17,8 +17,8 @@ pub fn generator(input: &str) -> Vec<[i64; 2]> {
 pub fn part1(inputs: &[[i64; 2]]) -> u64 {
     inputs
         .iter()
-        .tuple_combinations()
-        .map(|(a, b)| distance(*a, *b))
+        .array_combinations()
+        .map(|[a, b]| distance(*a, *b))
         .max()
         .unwrap_or(0)
 }
@@ -100,8 +100,8 @@ pub fn part2(inputs: &[[i64; 2]]) -> u64 {
 
     inputs
         .iter()
-        .tuple_combinations()
-        .filter_map(|(p1, p2)| {
+        .array_combinations()
+        .filter_map(|[p1, p2]| {
             let [a, b] = sort_pairs(*p1, *p2);
 
             // Check if any edge crosses through the rectangle
@@ -150,12 +150,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2025/day9.txt");
         const ANSWERS: (u64, u64) = (4771532800, 1544362560);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2025, 9);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

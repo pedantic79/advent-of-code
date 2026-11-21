@@ -8,6 +8,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 ## Years
 
 - [2026](#y2026)
+- [2025](#y2025)
 - [2024](#y2024)
 - [2023](#y2023)
 - [2022](#y2022)
@@ -22,6 +23,28 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 | Day | Puzzle | Solution |
 | --- | --- | --- |
 <!-- aoc:2026:insert-before -->
+
+</details>
+
+<a id="y2025"></a>
+<details>
+<summary><strong>2025</strong></summary>
+
+| Day | Puzzle | Solution |
+| --- | --- | --- |
+| 1 | [Secret Entrance](https://adventofcode.com/2025/day/1) | [day01.rs](src/y2025/day01.rs) |
+| 2 | [Gift Shop](https://adventofcode.com/2025/day/2) | [day02.rs](src/y2025/day02.rs) |
+| 3 | [Lobby](https://adventofcode.com/2025/day/3) | [day03.rs](src/y2025/day03.rs) |
+| 4 | [Printing Department](https://adventofcode.com/2025/day/4) | [day04.rs](src/y2025/day04.rs) |
+| 5 | [Cafeteria](https://adventofcode.com/2025/day/5) | [day05.rs](src/y2025/day05.rs) |
+| 6 | [Trash Compactor](https://adventofcode.com/2025/day/6) | [day06.rs](src/y2025/day06.rs) |
+| 7 | [Laboratories](https://adventofcode.com/2025/day/7) | [day07.rs](src/y2025/day07.rs) |
+| 8 | [Playground](https://adventofcode.com/2025/day/8) | [day08.rs](src/y2025/day08.rs) |
+| 9 | [Movie Theater](https://adventofcode.com/2025/day/9) | [day09.rs](src/y2025/day09.rs) |
+| 10 | [Factory](https://adventofcode.com/2025/day/10) | [day10.rs](src/y2025/day10.rs) |
+| 11 | [Reactor](https://adventofcode.com/2025/day/11) | [day11.rs](src/y2025/day11.rs) |
+| 12 | [Christmas Tree Farm](https://adventofcode.com/2025/day/12) | [day12.rs](src/y2025/day12.rs) |
+<!-- aoc:2025:insert-before -->
 
 </details>
 

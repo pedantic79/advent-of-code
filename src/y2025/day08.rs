@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use nom::{IResult, Parser, bytes::complete::tag};
 
@@ -81,7 +81,7 @@ pub fn generator(input: &str) -> (Vec<Coords>, Vec<(usize, usize, usize)>) {
     // find the pairs coordinates that are the closest to another coordinate
     let mut pairs = Vec::with_capacity(inputs.len() * (inputs.len() - 1) / 2);
 
-    for (i, j) in (0..inputs.len()).tuple_combinations() {
+    for [i, j] in (0..inputs.len()).array_combinations() {
         // SAFETY: i and j are always less than inputs.len()
         let coord_a = unsafe { inputs.get_unchecked(i) };
         let coord_b = unsafe { inputs.get_unchecked(j) };
@@ -196,12 +196,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2025/day8.txt");
         const ANSWERS: (usize, usize) = (98696, 2245203960);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2025, 8);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);
