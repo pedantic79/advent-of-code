@@ -97,12 +97,23 @@ _ensure-submodule-branches:
         exit 1
     '
 
+# Commit and push new or changed puzzle inputs; succeeds without changes.
 commit-input:
-    cd input && [[ -n $(git status -s) ]] && git add . && git commit -m "$(git status --porcelain | sed 's/A /Add/')" && git push
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd input
+    if [[ -z $(git status --porcelain) ]]; then
+        echo "No input changes to commit"
+        exit 0
+    fi
+    git add .
+    git commit -m "$(git status --porcelain | sed 's/A /Add/')"
+    git push
 
+# Cherry-pick a solution commit, then run the event year's latest day, downloading its input if missing.
 cherry-pick commit:
     git cherry-pick {{commit}}
-    cargo aoc-harness run
+    cargo aoc-harness run --year {{year}} --download
     just commit-input
     git commit --amend --no-edit -a
 
