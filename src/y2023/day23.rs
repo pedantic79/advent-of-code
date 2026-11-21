@@ -1,5 +1,5 @@
 use ahash::HashMapExt;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use arrayvec::ArrayVec;
 use pathfinding::{
     directed::bfs,
@@ -106,9 +106,10 @@ pub fn part1(inputs: &Matrix<u8>) -> usize {
                 Some(b'#') => (),
                 Some(&d @ (b'>' | b'<' | b'^' | b'v')) => {
                     if let Some(next_p) = grid.move_in_direction(p, get_direction(d))
-                        && check_valid(next_p) {
-                            neighbors.push(next_p);
-                        }
+                        && check_valid(next_p)
+                    {
+                        neighbors.push(next_p);
+                    }
                 }
                 Some(b'.') => {
                     neighbors.extend(DIRECTIONS_4.iter().filter_map(|d| {
@@ -196,12 +197,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day23.txt");
         const ANSWERS: (usize, usize) = (2010, 6318);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 23);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

@@ -1,4 +1,4 @@
-use aoc_runner_derive::aoc;
+use aoc_harness::aoc;
 
 fn parse_data<const EXP: usize>(s: &str) -> Vec<(usize, usize)> {
     let width = s.lines().next().unwrap().len();
@@ -123,12 +123,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day11.txt");
         const ANSWERS: (usize, usize) = (10228230, 447073334102);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 11);
+            let input = raw.as_str();
             // let output = generator(input);
 
             assert_eq!(part1(input), ANSWERS.0);

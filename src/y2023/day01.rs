@@ -1,4 +1,4 @@
-use aoc_runner_derive::aoc;
+use aoc_harness::aoc;
 
 #[inline]
 fn to_digit(o: Option<u8>) -> u32 {
@@ -122,12 +122,12 @@ zoneight234
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day1.txt");
         const ANSWERS: (u32, u32) = (53651, 53894);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 1);
+            let input = raw.as_str();
             // let output = generator(input);
 
             assert_eq!(part1(input), ANSWERS.0);

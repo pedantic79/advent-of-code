@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use rayon::iter::{ParallelBridge, ParallelIterator};
 
 #[repr(u8)]
@@ -174,12 +174,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day16.txt");
         const ANSWERS: (usize, usize) = (8389, 8564);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 16);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

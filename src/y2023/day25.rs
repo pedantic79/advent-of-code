@@ -1,4 +1,4 @@
-use aoc_runner_derive::aoc;
+use aoc_harness::aoc;
 use rustworkx_core::{connectivity::stoer_wagner_min_cut, petgraph::prelude::UnGraphMap};
 
 #[aoc(day25, part1)]
@@ -57,12 +57,12 @@ frs: qnr lhk lsr";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day25.txt");
         const ANSWERS: (usize, usize) = (552695, 0);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 25);
+            let input = raw.as_str();
             assert_eq!(part1(input), ANSWERS.0);
             // assert_eq!(part2(&output), ANSWERS.1);
         }

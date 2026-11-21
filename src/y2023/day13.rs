@@ -1,6 +1,6 @@
 use std::convert::Infallible;
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 
 use crate::common::{matrix::rotate_right_m_n, utils::parse_split};
 
@@ -117,12 +117,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day13.txt");
         const ANSWERS: (usize, usize) = (33047, 28806);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 13);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

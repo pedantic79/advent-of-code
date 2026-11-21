@@ -1,7 +1,7 @@
 use std::ops::Range;
 
 use ahash::HashMapExt;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use arrayvec::ArrayVec;
 use nom::{
     IResult, Parser,
@@ -273,12 +273,12 @@ hdj{m>838:A,pv}
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day19.txt");
         const ANSWERS: (usize, usize) = (406934, 131192538505367);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 19);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

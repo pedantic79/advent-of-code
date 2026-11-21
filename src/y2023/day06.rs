@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{
     IResult, Parser,
     bytes::complete::{tag, take_until, take_while1},
@@ -101,12 +101,12 @@ Distance:  9  40  200";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day6.txt");
         const ANSWERS: (usize, usize) = (449820, 42250895);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 6);
+            let input = raw.as_str();
             let output1 = generator_p1(input);
             let output2 = generator_p2(input);
 

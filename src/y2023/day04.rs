@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use bit_set::BitSet;
 use nom::{
     IResult, Parser, bytes::complete::tag, character::complete::space1, sequence::delimited,
@@ -103,12 +103,12 @@ Card 6: 31 18 13 56 72 | 74 77 10 23 35 67 36 11";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day4.txt");
         const ANSWERS: (usize, usize) = (22193, 5625994);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 4);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

@@ -1,7 +1,7 @@
 use std::collections::VecDeque;
 
 use ahash::{HashMap, HashMapExt};
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use arrayvec::ArrayVec;
 use nom::{
     IResult, Parser,
@@ -231,15 +231,16 @@ pub fn part2(inputs: &[Machine]) -> u64 {
 
         while let Some((fr, to, signal)) = queue.pop_front() {
             if let Some(pos) = penultimate.iter().position(|k| k == &to)
-                && signal == Signal::Low {
-                    frequency.push(i);
+                && signal == Signal::Low
+            {
+                frequency.push(i);
 
-                    penultimate.remove(pos);
-                    if penultimate.is_empty() {
-                        // println!("{frequency:?}");
-                        return frequency.iter().fold(1, |lcm, v| lcm.lcm(v));
-                    }
+                penultimate.remove(pos);
+                if penultimate.is_empty() {
+                    // println!("{frequency:?}");
+                    return frequency.iter().fold(1, |lcm, v| lcm.lcm(v));
                 }
+            }
 
             if let Some(m) = machines.get_mut(&to) {
                 m.pulse(&fr, signal, &mut queue);
@@ -281,12 +282,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day20.txt");
         const ANSWERS: (u64, u64) = (788848550, 228300182686739);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 20);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

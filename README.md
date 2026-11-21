@@ -8,6 +8,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 ## Years
 
 - [2026](#y2026)
+- [2023](#y2023)
 - [2022](#y2022)
 - [2021](#y2021)
 - [2020](#y2020)
@@ -20,6 +21,41 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 | Day | Puzzle | Solution |
 | --- | --- | --- |
 <!-- aoc:2026:insert-before -->
+
+</details>
+
+<a id="y2023"></a>
+<details>
+<summary><strong>2023</strong></summary>
+
+| Day | Puzzle | Solution |
+| --- | --- | --- |
+| 1 | [Trebuchet?!](https://adventofcode.com/2023/day/1) | [day01.rs](src/y2023/day01.rs) |
+| 2 | [Cube Conundrum](https://adventofcode.com/2023/day/2) | [day02.rs](src/y2023/day02.rs) |
+| 3 | [Gear Ratios](https://adventofcode.com/2023/day/3) | [day03.rs](src/y2023/day03.rs) |
+| 4 | [Scratchcards](https://adventofcode.com/2023/day/4) | [day04.rs](src/y2023/day04.rs) |
+| 5 | [If You Give A Seed A Fertilizer](https://adventofcode.com/2023/day/5) | [day05.rs](src/y2023/day05.rs) |
+| 6 | [Wait For It](https://adventofcode.com/2023/day/6) | [day06.rs](src/y2023/day06.rs) |
+| 7 | [Camel Cards](https://adventofcode.com/2023/day/7) | [day07.rs](src/y2023/day07.rs) |
+| 8 | [Haunted Wasteland](https://adventofcode.com/2023/day/8) | [day08.rs](src/y2023/day08.rs) |
+| 9 | [Mirage Maintenance](https://adventofcode.com/2023/day/9) | [day09.rs](src/y2023/day09.rs) |
+| 10 | [Pipe Maze](https://adventofcode.com/2023/day/10) | [day10.rs](src/y2023/day10.rs) |
+| 11 | [Cosmic Expansion](https://adventofcode.com/2023/day/11) | [day11.rs](src/y2023/day11.rs) |
+| 12 | [Hot Springs](https://adventofcode.com/2023/day/12) | [day12.rs](src/y2023/day12.rs) |
+| 13 | [Point of Incidence](https://adventofcode.com/2023/day/13) | [day13.rs](src/y2023/day13.rs) |
+| 14 | [Parabolic Reflector Dish](https://adventofcode.com/2023/day/14) | [day14.rs](src/y2023/day14.rs) |
+| 15 | [Lens Library](https://adventofcode.com/2023/day/15) | [day15.rs](src/y2023/day15.rs) |
+| 16 | [The Floor Will Be Lava](https://adventofcode.com/2023/day/16) | [day16.rs](src/y2023/day16.rs) |
+| 17 | [Clumsy Crucible](https://adventofcode.com/2023/day/17) | [day17.rs](src/y2023/day17.rs) |
+| 18 | [Lavaduct Lagoon](https://adventofcode.com/2023/day/18) | [day18.rs](src/y2023/day18.rs) |
+| 19 | [Aplenty](https://adventofcode.com/2023/day/19) | [day19.rs](src/y2023/day19.rs) |
+| 20 | [Pulse Propagation](https://adventofcode.com/2023/day/20) | [day20.rs](src/y2023/day20.rs) |
+| 21 | [Step Counter](https://adventofcode.com/2023/day/21) | [day21.rs](src/y2023/day21.rs) |
+| 22 | [Sand Slabs](https://adventofcode.com/2023/day/22) | [day22.rs](src/y2023/day22.rs) |
+| 23 | [A Long Walk](https://adventofcode.com/2023/day/23) | [day23.rs](src/y2023/day23.rs) |
+| 24 | [Never Tell Me The Odds](https://adventofcode.com/2023/day/24) | [day24.rs](src/y2023/day24.rs) |
+| 25 | [Snowverload](https://adventofcode.com/2023/day/25) | [day25.rs](src/y2023/day25.rs) |
+<!-- aoc:2023:insert-before -->
 
 </details>
 

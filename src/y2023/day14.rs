@@ -1,5 +1,5 @@
 use ahash::HashMapExt;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::FxHashMap as HashMap;
 
 const TARGET: usize = 1_000_000_000;
@@ -186,12 +186,12 @@ O.#..O.#.#
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day14.txt");
         const ANSWERS: (usize, usize) = (109385, 93102);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 14);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

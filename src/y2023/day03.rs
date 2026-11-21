@@ -1,5 +1,5 @@
 use ahash::HashMap;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use arrayvec::ArrayVec;
 
 use crate::common::utils::neighbors_diag;
@@ -66,7 +66,7 @@ fn area_check(input: &[Vec<u8>], coords: &[(usize, usize)]) -> (bool, Option<(us
         for (y, x) in neighbors_diag(r, c, input.len(), input[0].len()) {
             let cell = input[y][x];
             if cell != b'.' && !cell.is_ascii_digit() {
-                return (true, Some((y, x)).filter(|_| cell == b'*'));
+                return (true, (cell == b'*').then_some((y, x)));
             }
         }
     }
@@ -106,7 +106,7 @@ mod tests {
 
     #[test]
     pub fn input_test() {
-        println!("{:?}", &generator(SAMPLE));
+        println!("{:?}", generator(SAMPLE));
 
         // assert_eq!(generator(SAMPLE), Object());
     }
@@ -124,12 +124,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2023/day3.txt");
         const ANSWERS: (u32, u32) = (528819, 80403602);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2023, 3);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);
