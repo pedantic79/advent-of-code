@@ -110,21 +110,11 @@ commit-input:
     git commit -m "$(git status --porcelain | sed 's/A /Add/')"
     git push
 
-# Cherry-pick a solution commit, then run the event year's latest day, downloading its input if missing.
-cherry-pick commit:
-    git cherry-pick {{commit}}
-    cargo aoc-harness run --year {{year}} --download
-    just commit-input
-    git commit --amend --no-edit -a
-
 samply day part:
     cargo aoc-harness profile --year {{year}} --day {{day}} --part {{part}} --family solver --profiler samply
 
 perf day part:
     cargo aoc-harness profile --year {{year}} --day {{day}} --part {{part}} --family solver --profiler perf
-
-author-to-commit-date:
-    git filter-branch --env-filter 'export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"'
 
 # Rerun matching library tests when files change; a day number selects that day of the event year.
 [positional-arguments]
