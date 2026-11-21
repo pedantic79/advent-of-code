@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use pathfinding::{matrix::directions, prelude::bfs, utils::move_in_direction};
 
 use crate::common::parse::parse_split_once;
@@ -157,12 +157,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2024/day18.txt");
         const ANSWERS: (usize, &str) = (316, "45,18");
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2024, 18);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

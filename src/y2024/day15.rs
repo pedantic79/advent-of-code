@@ -1,6 +1,6 @@
 use std::fmt;
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use pathfinding::{matrix::directions, utils::move_in_direction};
 
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -316,12 +316,12 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2024/day15.txt");
         const ANSWERS: (usize, usize) = (1436690, 1482350);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2024, 15);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

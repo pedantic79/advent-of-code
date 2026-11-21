@@ -1,6 +1,6 @@
 use std::fmt::Write;
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{IResult, Parser, bytes::complete::tag, sequence::preceded};
 
 use crate::common::parse::parse_split;
@@ -258,12 +258,12 @@ Program: 0,1,5,4,3,0";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2024/day17.txt");
         const ANSWERS: (&str, IntType) = ("7,0,7,3,4,1,3,0,1", 156985331222018);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2024, 17);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

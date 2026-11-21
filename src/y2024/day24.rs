@@ -1,5 +1,5 @@
 use ahash::HashMapExt;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use rustc_hash::FxHashMap as HashMap;
 
@@ -203,7 +203,8 @@ pub fn part2(inputs: &HashMap<SStr<3>, Kind>) -> String {
             .iter()
             .filter(|(_, a, _)| !a.is_xy00())
             .filter(|(dest, _, _)| {
-                dest.starts_with_byte(b'z') || carries.iter().all(|(_, ca, cb)| ca != dest && cb != dest)
+                dest.starts_with_byte(b'z')
+                    || carries.iter().all(|(_, ca, cb)| ca != dest && cb != dest)
             })
             .map(|(dest, _, _)| dest),
     );
@@ -321,12 +322,12 @@ tnw OR pbm -> gnj";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2024/day24.txt");
         const ANSWERS: (u64, &str) = (57632654722854, "ckj,dbp,fdv,kdf,rpp,z15,z23,z39");
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2024, 24);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{IResult, bytes::complete::tag, character::complete::newline};
 
 use crate::common::nom::nom_i64;
@@ -125,12 +125,12 @@ Prize: X=18641, Y=10279";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2024/day13.txt");
         const ANSWERS: (i64, i64) = (29436, 103729094227877);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2024, 13);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);
