@@ -112,9 +112,9 @@ dependencies = [
 
 [[package]]
 name = "aoc-harness"
-version = "0.4.1"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9858cb91ba38b0d141d5f841e032ac3ba0b4b0cccf67f77c5a9cad883462195c"
+checksum = "8410e3d720b981f0a3be59bf32b75e4b9ffb6c6223841fc5b4b3dc9db0e1adf7"
 dependencies = [
  "aoc-harness-macros",
  "clap",
@@ -122,13 +122,14 @@ dependencies = [
  "regex",
  "serde_json",
  "tempfile",
+ "toml",
 ]
 
 [[package]]
 name = "aoc-harness-macros"
-version = "0.2.1"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35f8a972fa5f62aedde37a380ae2b5426210ec2ba7bde658e0cff49b227a52f6"
+checksum = "9345feb08309f713141ea861f24452ee1a19adf419f51429a6752fd2e8971014"
 dependencies = [
  "proc-macro2",
  "quote",
