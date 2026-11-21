@@ -172,7 +172,7 @@ Player 2 starting position: 8";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2021, 21);
+            let raw = aoc_harness::input!(21);
             let input = raw.as_str();
             let output = generator(input);
 

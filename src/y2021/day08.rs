@@ -159,7 +159,7 @@ gcafb gcf dcaebfg ecagb gf abcdeg gaef cafbge fdbac fegbdc | fgae cfgab fg bagce
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2021, 8);
+            let raw = aoc_harness::input!(8);
             let input = raw.as_str();
             let output = generator(input);
 

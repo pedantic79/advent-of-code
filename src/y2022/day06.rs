@@ -74,7 +74,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2022, 6);
+            let raw = aoc_harness::input!(6);
             let input = raw.as_bytes();
             let output = input;
 

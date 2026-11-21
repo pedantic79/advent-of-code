@@ -46,7 +46,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let input = aoc_harness::input!(2019, 9);
+            let input = aoc_harness::input!(9);
 
             assert_eq!(part1(&mut generator(&input)), ANSWERS.0);
             assert_eq!(part2(&mut generator(&input)), ANSWERS.1);

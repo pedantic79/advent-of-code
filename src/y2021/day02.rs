@@ -101,7 +101,7 @@ forward 2";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2021, 2);
+            let raw = aoc_harness::input!(2);
             let input = raw.as_str();
             let output = generator(input);
 

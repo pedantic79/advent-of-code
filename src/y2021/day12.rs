@@ -181,7 +181,7 @@ start-RW";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2021, 12);
+            let raw = aoc_harness::input!(12);
             let input = raw.as_str();
             let output = generator(input);
 

@@ -138,7 +138,7 @@ CN -> C";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2021, 14);
+            let raw = aoc_harness::input!(14);
             let input = raw.as_str();
             let output = generator(input);
 

@@ -111,7 +111,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let input = aoc_harness::input!(2019, 13);
+            let input = aoc_harness::input!(13);
             let output = generator(&input);
 
             assert_eq!(part1(&mut generator(&input)), ANSWERS.0);

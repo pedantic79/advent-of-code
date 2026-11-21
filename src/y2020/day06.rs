@@ -136,7 +136,7 @@ b";
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(2020, 6));
+            let output = generator(&aoc_harness::input!(6));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

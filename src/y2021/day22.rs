@@ -218,7 +218,7 @@ off x=-93533..-4276,y=-16170..68771,z=-104985..-24507";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2021, 22);
+            let raw = aoc_harness::input!(22);
             let input = raw.as_str();
             let output = generator(input);
 

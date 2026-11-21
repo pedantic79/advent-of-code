@@ -155,7 +155,7 @@ move 1 from 1 to 2";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2022, 5);
+            let raw = aoc_harness::input!(5);
             let input = raw.as_str();
             let output = generator(input);
 

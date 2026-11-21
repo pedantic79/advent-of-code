@@ -320,7 +320,7 @@ v^^>>><<^^<>>^v^<v^vv<>v^<<>^<^v^v><^<<<><<^<v><v<>vv>>v><v^<vv<>v^<<^";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2024, 15);
+            let raw = aoc_harness::input!(15);
             let input = raw.as_str();
             let output = generator(input);
 

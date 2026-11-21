@@ -161,7 +161,7 @@ fold along x=5";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2021, 13);
+            let raw = aoc_harness::input!(13);
             let input = raw.as_str();
             let output = generator(input);
 

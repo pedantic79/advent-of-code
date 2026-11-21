@@ -311,7 +311,7 @@ Valve JJ has flow rate=21; tunnel leads to valve II";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2022, 16);
+            let raw = aoc_harness::input!(16);
             let input = raw.as_str();
             let output = generator(input);
 

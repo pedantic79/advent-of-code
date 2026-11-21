@@ -130,7 +130,7 @@ Game 5: 6 red, 1 blue, 3 green; 2 blue, 1 red, 2 green";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2023, 2);
+            let raw = aoc_harness::input!(2);
             let input = raw.as_str();
             let output = generator(input);
 

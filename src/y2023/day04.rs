@@ -107,7 +107,7 @@ Card 6: 31 18 13 56 72 | 74 77 10 23 35 67 36 11";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2023, 4);
+            let raw = aoc_harness::input!(4);
             let input = raw.as_str();
             let output = generator(input);
 

@@ -89,7 +89,7 @@ CrZsJsPPZsGzwwsLwLmpwMDw";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2022, 3);
+            let raw = aoc_harness::input!(3);
             let input = raw.as_str();
             let output = generator(input);
 

@@ -326,7 +326,7 @@ tnw OR pbm -> gnj";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2024, 24);
+            let raw = aoc_harness::input!(24);
             let input = raw.as_str();
             let output = generator(input);
 

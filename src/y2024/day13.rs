@@ -129,7 +129,7 @@ Prize: X=18641, Y=10279";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2024, 13);
+            let raw = aoc_harness::input!(13);
             let input = raw.as_str();
             let output = generator(input);
 

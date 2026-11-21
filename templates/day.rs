@@ -48,7 +48,7 @@ mod tests {
         #[test]
         #[ignore = "fill in both confirmed answers"]
         fn test() {
-            let raw = aoc_harness::input!(@YEAR@, @DAY@);
+            let raw = aoc_harness::input!(@DAY@);
             let input = generator(&raw);
 
             assert_eq!(part1(&input), ANSWERS.0);

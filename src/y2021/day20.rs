@@ -165,7 +165,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2021, 20);
+            let raw = aoc_harness::input!(20);
             let input = raw.as_str();
 
             assert_eq!(part1(&generator(input)), ANSWERS.0);

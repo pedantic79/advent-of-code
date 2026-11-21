@@ -105,7 +105,7 @@ Distance:  9  40  200";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2023, 6);
+            let raw = aoc_harness::input!(6);
             let input = raw.as_str();
             let output1 = generator_p1(input);
             let output2 = generator_p2(input);

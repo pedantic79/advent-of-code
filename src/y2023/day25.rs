@@ -61,7 +61,7 @@ frs: qnr lhk lsr";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2023, 25);
+            let raw = aoc_harness::input!(25);
             let input = raw.as_str();
             assert_eq!(part1(input), ANSWERS.0);
             // assert_eq!(part2(&output), ANSWERS.1);

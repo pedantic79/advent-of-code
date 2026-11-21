@@ -362,7 +362,7 @@ mod tests {
 
         #[test]
         fn answers() {
-            let maze = generator(&aoc_harness::input!(2019, 20));
+            let maze = generator(&aoc_harness::input!(20));
 
             assert_eq!(part1(&maze), ANSWERS.0);
             assert_eq!(part2(&maze), ANSWERS.1);

@@ -155,7 +155,7 @@ dir vglf
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2022, 7);
+            let raw = aoc_harness::input!(7);
             let input = raw.as_str();
             let output = generator(input);
 

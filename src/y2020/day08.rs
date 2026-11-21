@@ -160,7 +160,7 @@ acc +6";
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(2020, 8));
+            let output = generator(&aoc_harness::input!(8));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

@@ -203,7 +203,7 @@ p=9,5 v=-3,-3";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2024, 14);
+            let raw = aoc_harness::input!(14);
             let input = raw.as_str();
             let output = generator(input);
 

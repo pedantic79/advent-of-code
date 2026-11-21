@@ -347,7 +347,7 @@ mod tests {
 
         #[test]
         fn answers() {
-            let program = generator(&aoc_harness::input!(2019, 25));
+            let program = generator(&aoc_harness::input!(25));
 
             assert_eq!(part1(&program), ANSWERS.0);
             assert_eq!(part2(&program), ANSWERS.1);

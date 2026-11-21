@@ -115,7 +115,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2024, 7);
+            let raw = aoc_harness::input!(7);
             let input = raw.as_str();
             let output = generator(input);
 

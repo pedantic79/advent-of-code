@@ -168,7 +168,7 @@ Sensor at x=20, y=1: closest beacon is at x=15, y=3";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2022, 15);
+            let raw = aoc_harness::input!(15);
             let input = raw.as_str();
             let output = generator(input);
 

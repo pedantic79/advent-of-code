@@ -157,7 +157,7 @@ XXX = (XXX, XXX)";
 
         #[test]
         pub fn test() {
-            let raw = aoc_harness::input!(2023, 8);
+            let raw = aoc_harness::input!(8);
             let input = raw.as_str();
             let output = generator(input);
 
