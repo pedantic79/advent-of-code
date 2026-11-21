@@ -1,17 +1,43 @@
 _default:
     @just -l
 
-# Generate the given day, or the day after the latest source file.
+# Event year for year-specific recipes: aoc_lib!'s default_year in src/lib.rs.
+# Override it per command, as in `just year=2019 add-day 3`.
+year := `perl -0777 -ne 'if (/\bdefault_year\s*=\s*([0-9]{4})/) { print $1 } elsif (/\byears\s*=\s*\{\s*([0-9]{4})\s*=>/) { print $1 } elsif (/\byear\s*=\s*([0-9]{4})/) { print $1 }' src/lib.rs 2>/dev/null || true`
+
+# Generate a day of the event year (default: the day after its latest source file) and add its README row.
 [positional-arguments]
-add-day day="": _ensure-submodule-branches
+add-day day="" title="": _ensure-submodule-branches
     #!/usr/bin/env bash
     set -euo pipefail
 
-    day=$1
+    year='{{year}}'
+    if [[ ! $year =~ ^[0-9]{4}$ ]]; then
+        echo "Expected a four-digit year from default_year in src/lib.rs, or run 'just year=YYYY add-day'" >&2
+        exit 1
+    fi
+
+    dir=src/y$year
+    if [[ -f $dir/mod.rs ]]; then
+        year_module=$dir/mod.rs
+    elif [[ -f $dir.rs ]]; then
+        year_module=$dir.rs
+    else
+        echo "Expected $dir/mod.rs; register y$year in aoc_lib! in src/lib.rs first" >&2
+        exit 1
+    fi
+
+    marker="<!-- aoc:$year:insert-before -->"
+    if ! grep -qF -- "$marker" README.md; then
+        echo "README.md has no $marker line for the $year table" >&2
+        exit 1
+    fi
+
+    day=${1:-}
     if [[ -z $day ]]; then
         for ((last = 25; last > 0; last--)); do
             printf -v padded '%02d' "$last"
-            if [[ -f src/day$last.rs || -f src/day$padded.rs ]]; then
+            if [[ -f $dir/day$last.rs || -f $dir/day$padded.rs ]]; then
                 break
             fi
         done
@@ -24,29 +50,27 @@ add-day day="": _ensure-submodule-branches
     fi
     day=$((10#$day))
     printf -v module 'day%02d' "$day"
-    for source in "src/$module.rs" "src/day$day.rs" "src/$module/mod.rs" "src/day$day/mod.rs"; do
+    for source in "$dir/$module.rs" "$dir/day$day.rs" "$dir/$module/mod.rs" "$dir/day$day/mod.rs"; do
         if [[ -f $source ]]; then
             echo "$source already exists" >&2
             exit 1
         fi
     done
 
-    year=$(perl -0777 -ne 'print $1 if /^\s*(?:\w+::)*aoc_lib!\s*[{(]\s*year\s*=\s*([0-9]{4})\s*,?\s*[})]/m' src/lib.rs)
-    if [[ -z $year ]]; then
-        echo "Expected a four-digit year in the aoc_lib! declaration in src/lib.rs" >&2
+    cargo aoc-harness generate --year "$year" --day "$day"
+    if [[ ! -f $dir/$module.rs ]]; then
+        echo "Expected aoc-harness to generate $dir/$module.rs" >&2
         exit 1
     fi
 
-    cargo aoc-harness generate --day "$day"
-    if [[ ! -f src/$module.rs ]]; then
-        echo "Expected aoc-harness to generate src/$module.rs" >&2
-        exit 1
-    fi
+    gsed -Ei "s/^([[:blank:]]*)mod $module;/\1pub mod $module;/" "$year_module"
 
-    gsed -Ei "s/^([[:blank:]]*)mod $module;/\1pub mod $module;/" src/lib.rs
-    gsed -i "/Insert before/i - [Day $day:](https://adventofcode.com/$year/day/$day)\n  - [solution](src/$module.rs)" README.md
+    title=${2:-Day $day}
+    row="| $day | [$title](https://adventofcode.com/$year/day/$day) | [$module.rs]($dir/$module.rs) |"
+    awk -v marker="$marker" -v row="$row" '$0 == marker { print row } { print }' README.md > README.md.tmp
+    mv README.md.tmp README.md
     cargo fmt
-    echo "Added src/$module.rs"
+    echo "Added $dir/$module.rs"
 
 _ensure-submodule-branches:
     #!/bin/sh -eu
@@ -83,27 +107,26 @@ cherry-pick commit:
     git commit --amend --no-edit -a
 
 samply day part:
-    cargo aoc-harness profile --day {{day}} --part {{part}} --family solver --profiler samply
+    cargo aoc-harness profile --year {{year}} --day {{day}} --part {{part}} --family solver --profiler samply
 
 perf day part:
-    cargo aoc-harness profile --day {{day}} --part {{part}} --family solver --profiler perf
+    cargo aoc-harness profile --year {{year}} --day {{day}} --part {{part}} --family solver --profiler perf
 
 author-to-commit-date:
     git filter-branch --env-filter 'export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"'
 
-# Rerun matching library tests when files change.
+# Rerun matching library tests when files change; a day number selects that day of the event year.
 [positional-arguments]
 watch-test filter:
     #!/usr/bin/env bash
     export AOC_TEST_FILTER="$1"
     if [[ $1 =~ ^(day)?([0-9]{1,2})$ ]]; then
-        printf -v AOC_TEST_FILTER 'day%02d::' "$((10#${BASH_REMATCH[2]}))"
+        printf -v AOC_TEST_FILTER 'y%s::day%02d::' '{{year}}' "$((10#${BASH_REMATCH[2]}))"
     fi
 
     exec cargo watch -x 'test --lib -- --no-capture --test-threads=1 "$AOC_TEST_FILTER"'
 
 wait-get-input day:
     caffeinate -disu sleep-progress -u "11:00:04pm" -p
-    cargo aoc-harness input --day {{day}}
+    cargo aoc-harness input --year {{year}} --day {{day}}
     (cd input && git checkout main)
-    (cd src/common && git checkout main)
