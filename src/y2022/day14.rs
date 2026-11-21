@@ -1,6 +1,6 @@
 use std::ops::RangeInclusive;
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{
     bytes::complete::tag, character::streaming::char, multi::separated_list1,
     sequence::separated_pair,
@@ -10,11 +10,7 @@ use rustc_hash::FxHashMap as HashMap;
 use crate::common::nom::{nom_lines, nom_usize, process_input};
 
 fn mk_range_inc(a: usize, b: usize) -> RangeInclusive<usize> {
-    if a < b {
-        a..=b
-    } else {
-        b..=a
-    }
+    if a < b { a..=b } else { b..=a }
 }
 
 #[aoc_generator(day14)]
@@ -130,12 +126,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day14.txt");
         const ANSWERS: (usize, usize) = (644, 27324);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 14);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

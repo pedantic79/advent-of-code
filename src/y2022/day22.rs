@@ -1,13 +1,13 @@
 mod part1;
 mod part2;
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     combinator::{complete, map},
     multi::many0,
-    IResult, Parser,
 };
 
 use crate::common::nom::nom_u32;
@@ -72,11 +72,7 @@ impl Input {
         let row = self.board.get(pos.0)?;
         let cell = row.get(pos.1)?;
 
-        if *cell == b' ' {
-            None
-        } else {
-            Some(*cell)
-        }
+        if *cell == b' ' { None } else { Some(*cell) }
     }
 }
 
@@ -163,12 +159,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day22.txt");
         const ANSWERS: (usize, usize) = (26558, 110400);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 22);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

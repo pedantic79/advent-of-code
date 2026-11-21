@@ -1,4 +1,4 @@
-use aoc_runner_derive::aoc;
+use aoc_harness::aoc;
 
 fn unique(s: &[u8]) -> Result<(), usize> {
     for i in (1..s.len()).rev() {
@@ -70,12 +70,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day6.txt");
         const ANSWERS: (usize, usize) = (1100, 2421);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n').as_bytes();
+            let raw = aoc_harness::input!(2022, 6);
+            let input = raw.as_bytes();
             let output = input;
 
             assert_eq!(part1(output), ANSWERS.0);

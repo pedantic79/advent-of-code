@@ -5,6 +5,7 @@ pub mod common;
 pub mod y2019;
 pub mod y2020;
 pub mod y2021;
+pub mod y2022;
 pub mod y2026;
 
 aoc_lib! {
@@ -12,6 +13,7 @@ aoc_lib! {
         2019 => y2019,
         2020 => y2020,
         2021 => y2021,
+        2022 => y2022,
         2026 => y2026,
     },
     default_year = 2026,

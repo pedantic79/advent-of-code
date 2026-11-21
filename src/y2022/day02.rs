@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{
     bytes::complete::{tag, take},
     combinator::map,
@@ -67,12 +67,12 @@ C Z";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day2.txt");
         const ANSWERS: (usize, usize) = (13682, 12881);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n').as_bytes();
+            let raw = aoc_harness::input!(2022, 2);
+            let input = raw.as_bytes();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

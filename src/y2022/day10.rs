@@ -1,6 +1,6 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{
-    branch::alt, bytes::complete::tag, combinator::map, sequence::preceded, IResult, Parser,
+    IResult, Parser, branch::alt, bytes::complete::tag, combinator::map, sequence::preceded,
 };
 
 use crate::common::nom::{nom_i64, nom_lines, process_input};
@@ -116,7 +116,6 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day10.txt");
         const ANSWERS: (i64, &str) = (
             13680,
             r#"
@@ -130,7 +129,8 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 10);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

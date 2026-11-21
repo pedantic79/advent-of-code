@@ -1,7 +1,7 @@
 use std::iter;
 
 use ahash::HashSet;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use nom::{IResult, Parser, bytes::complete::tag, combinator::map};
 use rayon::prelude::{IntoParallelIterator, IntoParallelRefIterator, ParallelIterator};
@@ -164,12 +164,12 @@ Sensor at x=20, y=1: closest beacon is at x=15, y=3";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day15.txt");
         const ANSWERS: (usize, i64) = (6275922, 11747175442119);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 15);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

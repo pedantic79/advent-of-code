@@ -1,7 +1,7 @@
 use std::{collections::hash_map, fmt::Debug};
 
 use ahash::HashMapExt;
-use aoc_runner_derive::aoc;
+use aoc_harness::aoc;
 use rustc_hash::FxHashMap as HashMap;
 
 struct Chamber(Vec<u8>);
@@ -40,11 +40,7 @@ fn piece2u8(piece: u32, row: usize, x: usize) -> u8 {
 }
 
 fn display(b: u8, n: u8) -> char {
-    if b & (1 << n) > 0 {
-        '#'
-    } else {
-        '.'
-    }
+    if b & (1 << n) > 0 { '#' } else { '.' }
 }
 
 struct ChamberView<'a>(&'a [u8]);
@@ -219,12 +215,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day17.txt");
         const ANSWERS: (usize, usize) = (3161, 1575931232076);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 17);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

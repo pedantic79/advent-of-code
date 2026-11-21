@@ -1,8 +1,8 @@
 use crate::common::{
-    nom::{nom_lines, nom_usize, process_input},
     GetMutTwice,
+    nom::{nom_lines, nom_usize, process_input},
 };
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{bytes::complete::tag, combinator::map};
 use std::{convert::Infallible, str::FromStr};
 
@@ -151,12 +151,12 @@ move 1 from 1 to 2";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day5.txt");
         const ANSWERS: (&str, &str) = ("HNSNMTLHQ", "RNLFDJMCT");
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 5);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

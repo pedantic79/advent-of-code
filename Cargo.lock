@@ -15,6 +15,7 @@ dependencies = [
  "bitvec",
  "bytecount",
  "dashmap",
+ "indexmap",
  "itertools 0.15.0",
  "lazy_static",
  "nohash-hasher",

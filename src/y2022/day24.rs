@@ -1,6 +1,6 @@
 use std::fmt::Debug;
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use pathfinding::prelude::astar;
 
 use crate::common::utils::neighbors_and_self;
@@ -229,12 +229,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day24.txt");
         const ANSWERS: (usize, usize) = (271, 813);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 24);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

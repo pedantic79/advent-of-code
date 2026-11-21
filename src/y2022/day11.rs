@@ -1,15 +1,15 @@
 use crate::common::{
     heap_retain,
-    nom::{nom_lines, nom_u64, nom_u8, nom_usize, process_input},
+    nom::{nom_lines, nom_u8, nom_u64, nom_usize, process_input},
 };
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     combinator::{map, opt},
     multi::separated_list0,
     sequence::preceded,
-    IResult, Parser,
 };
 
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -182,12 +182,12 @@ Monkey 3:
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day11.txt");
         const ANSWERS: (usize, usize) = (111210, 15447387620);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 11);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

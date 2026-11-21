@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 
 fn to_dec(n: u8) -> i64 {
     match n {
@@ -114,12 +114,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day25.txt");
         const ANSWERS: &str = "20-=0=02=-21=00-02=2";
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 25);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(output, 37067035390042);

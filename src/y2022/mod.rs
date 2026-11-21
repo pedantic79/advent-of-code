@@ -1,5 +1,4 @@
-use aoc_runner_derive::aoc_lib;
-pub mod common;
+//! Advent of Code 2022: <https://adventofcode.com/2022>
 
 pub mod day01;
 pub mod day02;
@@ -26,5 +25,3 @@ pub mod day22;
 pub mod day23;
 pub mod day24;
 pub mod day25;
-// Insert before
-aoc_lib! { year = 2022 }

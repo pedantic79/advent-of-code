@@ -8,6 +8,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 ## Years
 
 - [2026](#y2026)
+- [2022](#y2022)
 - [2021](#y2021)
 - [2020](#y2020)
 - [2019](#y2019)
@@ -19,6 +20,41 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 | Day | Puzzle | Solution |
 | --- | --- | --- |
 <!-- aoc:2026:insert-before -->
+
+</details>
+
+<a id="y2022"></a>
+<details>
+<summary><strong>2022</strong></summary>
+
+| Day | Puzzle | Solution |
+| --- | --- | --- |
+| 1 | [Calorie Counting](https://adventofcode.com/2022/day/1) | [day01.rs](src/y2022/day01.rs) |
+| 2 | [Rock Paper Scissors](https://adventofcode.com/2022/day/2) | [day02.rs](src/y2022/day02.rs) |
+| 3 | [Rucksack Reorganization](https://adventofcode.com/2022/day/3) | [day03.rs](src/y2022/day03.rs) |
+| 4 | [Camp Cleanup](https://adventofcode.com/2022/day/4) | [day04.rs](src/y2022/day04.rs) |
+| 5 | [Supply Stacks](https://adventofcode.com/2022/day/5) | [day05.rs](src/y2022/day05.rs) |
+| 6 | [Tuning Trouble](https://adventofcode.com/2022/day/6) | [day06.rs](src/y2022/day06.rs) |
+| 7 | [No Space Left On Device](https://adventofcode.com/2022/day/7) | [day07.rs](src/y2022/day07.rs) |
+| 8 | [Treetop Tree House](https://adventofcode.com/2022/day/8) | [day08.rs](src/y2022/day08.rs) |
+| 9 | [Rope Bridge](https://adventofcode.com/2022/day/9) | [day09.rs](src/y2022/day09.rs) |
+| 10 | [Cathode-Ray Tube](https://adventofcode.com/2022/day/10) | [day10.rs](src/y2022/day10.rs) |
+| 11 | [Monkey in the Middle](https://adventofcode.com/2022/day/11) | [day11.rs](src/y2022/day11.rs) |
+| 12 | [Hill Climbing Algorithm](https://adventofcode.com/2022/day/12) | [day12.rs](src/y2022/day12.rs) |
+| 13 | [Distress Signal](https://adventofcode.com/2022/day/13) | [day13.rs](src/y2022/day13.rs) |
+| 14 | [Regolith Reservoir](https://adventofcode.com/2022/day/14) | [day14.rs](src/y2022/day14.rs) |
+| 15 | [Beacon Exclusion Zone](https://adventofcode.com/2022/day/15) | [day15.rs](src/y2022/day15.rs) |
+| 16 | [Proboscidea Volcanium](https://adventofcode.com/2022/day/16) | [day16.rs](src/y2022/day16.rs) |
+| 17 | [Pyroclastic Flow](https://adventofcode.com/2022/day/17) | [day17.rs](src/y2022/day17.rs) |
+| 18 | [Boiling Boulders](https://adventofcode.com/2022/day/18) | [day18.rs](src/y2022/day18.rs) |
+| 19 | [Not Enough Minerals](https://adventofcode.com/2022/day/19) | [day19.rs](src/y2022/day19.rs) |
+| 20 | [Grove Positioning System](https://adventofcode.com/2022/day/20) | [day20.rs](src/y2022/day20.rs) |
+| 21 | [Monkey Math](https://adventofcode.com/2022/day/21) | [day21.rs](src/y2022/day21.rs) |
+| 22 | [Monkey Map](https://adventofcode.com/2022/day/22) | [day22.rs](src/y2022/day22.rs) |
+| 23 | [Unstable Diffusion](https://adventofcode.com/2022/day/23) | [day23.rs](src/y2022/day23.rs) |
+| 24 | [Blizzard Basin](https://adventofcode.com/2022/day/24) | [day24.rs](src/y2022/day24.rs) |
+| 25 | [Full of Hot Air](https://adventofcode.com/2022/day/25) | [day25.rs](src/y2022/day25.rs) |
+<!-- aoc:2022:insert-before -->
 
 </details>
 

@@ -1,7 +1,7 @@
 use std::collections::VecDeque;
 
 use ahash::HashMap;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use indexmap::IndexSet;
 use itertools::Itertools;
 use nom::{
@@ -260,8 +260,8 @@ pub fn part2(graph: &Graph) -> u32 {
     // calculate the maximum pressure, where the masks are not the same
     max_pressure_for_mask
         .iter()
-        .tuple_combinations()
-        .filter_map(|((mask1, pressure1), (mask2, pressure2))| {
+        .array_combinations()
+        .filter_map(|[(mask1, pressure1), (mask2, pressure2)]| {
             if (mask1 & mask2) == 0 {
                 Some(pressure1 + pressure2)
             } else {
@@ -307,12 +307,12 @@ Valve JJ has flow rate=21; tunnel leads to valve II";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day16.txt");
         const ANSWERS: (u32, u32) = (1376, 1933);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 16);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

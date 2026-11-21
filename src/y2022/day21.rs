@@ -1,11 +1,11 @@
 use ahash::HashMap;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::{tag, take},
     character::complete::{newline, one_of},
     combinator::map,
-    IResult, Parser,
 };
 
 use crate::common::nom::{fold_separated_list0, nom_i64, process_input};
@@ -205,12 +205,12 @@ hmdt: 32";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day21.txt");
         const ANSWERS: (i64, i64) = (324122188240430, 3412650897405);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 21);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

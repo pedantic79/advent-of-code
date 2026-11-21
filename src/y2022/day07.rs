@@ -1,12 +1,12 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::{tag, take_while1},
     character::complete::alpha1,
     combinator::{map, opt},
     multi::fold_many0,
     sequence::{preceded, terminated},
-    IResult, Parser,
 };
 
 use crate::common::nom::nom_usize;
@@ -151,12 +151,12 @@ dir vglf
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day7.txt");
         const ANSWERS: (usize, usize) = (1182909, 2832508);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 7);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

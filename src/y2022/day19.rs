@@ -1,8 +1,8 @@
 use std::collections::VecDeque;
 
 use ahash::HashSet;
-use aoc_runner_derive::{aoc, aoc_generator};
-use nom::{bytes::complete::tag, combinator::map, IResult, Parser};
+use aoc_harness::{aoc, aoc_generator};
+use nom::{IResult, Parser, bytes::complete::tag, combinator::map};
 use rayon::prelude::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
 
 use crate::common::nom::{nom_lines, nom_u16, process_input};
@@ -248,12 +248,12 @@ Blueprint 2: Each ore robot costs 2 ore. Each clay robot costs 3 ore. Each obsid
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2022/day19.txt");
         const ANSWERS: (u16, u16) = (1264, 13475);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2022, 19);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);
