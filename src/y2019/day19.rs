@@ -1,6 +1,6 @@
 use aoc_harness::{aoc, aoc_generator};
 
-use crate::intcode::{IntCode, MachineState};
+use super::intcode::{IntCode, MachineState};
 
 const SCAN_SIZE: usize = 50;
 const SHIP_SIZE: usize = 100;
@@ -147,7 +147,7 @@ mod tests {
 
         #[test]
         fn answers() {
-            let program = generator(&aoc_harness::input!(19));
+            let program = generator(&aoc_harness::input!(2019, 19));
 
             assert_eq!(part1(&program), ANSWERS.0);
             assert_eq!(part2(&program), ANSWERS.1);

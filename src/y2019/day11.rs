@@ -1,7 +1,7 @@
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::FxHashMap as HashMap;
 
-use crate::intcode::{IntCode, MachineState};
+use super::intcode::{IntCode, MachineState};
 
 #[aoc_generator(day11)]
 pub fn generator(input: &str) -> IntCode<i64> {
@@ -124,7 +124,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(11));
+            let output = generator(&aoc_harness::input!(2019, 11));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

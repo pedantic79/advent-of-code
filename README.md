@@ -8,6 +8,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 ## Years
 
 - [2026](#y2026)
+- [2019](#y2019)
 
 <a id="y2026"></a>
 <details open>
@@ -16,6 +17,41 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 | Day | Puzzle | Solution |
 | --- | --- | --- |
 <!-- aoc:2026:insert-before -->
+
+</details>
+
+<a id="y2019"></a>
+<details>
+<summary><strong>2019</strong></summary>
+
+| Day | Puzzle | Solution |
+| --- | --- | --- |
+| 1 | [The Tyranny of the Rocket Equation](https://adventofcode.com/2019/day/1) | [day01.rs](src/y2019/day01.rs) |
+| 2 | [1202 Program Alarm](https://adventofcode.com/2019/day/2) | [day02.rs](src/y2019/day02.rs) |
+| 3 | [Crossed Wires](https://adventofcode.com/2019/day/3) | [day03.rs](src/y2019/day03.rs) |
+| 4 | [Secure Container](https://adventofcode.com/2019/day/4) | [day04.rs](src/y2019/day04.rs) |
+| 5 | [Sunny with a Chance of Asteroids](https://adventofcode.com/2019/day/5) | [day05.rs](src/y2019/day05.rs) |
+| 6 | [Universal Orbit Map](https://adventofcode.com/2019/day/6) | [day06.rs](src/y2019/day06.rs) |
+| 7 | [Amplification Circuit](https://adventofcode.com/2019/day/7) | [day07.rs](src/y2019/day07.rs) |
+| 8 | [Space Image Format](https://adventofcode.com/2019/day/8) | [day08.rs](src/y2019/day08.rs) |
+| 9 | [Sensor Boost](https://adventofcode.com/2019/day/9) | [day09.rs](src/y2019/day09.rs) |
+| 10 | [Monitoring Station](https://adventofcode.com/2019/day/10) | [day10.rs](src/y2019/day10.rs) |
+| 11 | [Space Police](https://adventofcode.com/2019/day/11) | [day11.rs](src/y2019/day11.rs) |
+| 12 | [The N-Body Problem](https://adventofcode.com/2019/day/12) | [day12.rs](src/y2019/day12.rs) |
+| 13 | [Care Package](https://adventofcode.com/2019/day/13) | [day13.rs](src/y2019/day13.rs) |
+| 14 | [Space Stoichiometry](https://adventofcode.com/2019/day/14) | [day14.rs](src/y2019/day14.rs) |
+| 15 | [Oxygen System](https://adventofcode.com/2019/day/15) | [day15.rs](src/y2019/day15.rs) |
+| 16 | [Flawed Frequency Transmission](https://adventofcode.com/2019/day/16) | [day16.rs](src/y2019/day16.rs) |
+| 17 | [Set and Forget](https://adventofcode.com/2019/day/17) | [day17.rs](src/y2019/day17.rs) |
+| 18 | [Many-Worlds Interpretation](https://adventofcode.com/2019/day/18) | [day18.rs](src/y2019/day18.rs) |
+| 19 | [Tractor Beam](https://adventofcode.com/2019/day/19) | [day19.rs](src/y2019/day19.rs) |
+| 20 | [Donut Maze](https://adventofcode.com/2019/day/20) | [day20.rs](src/y2019/day20.rs) |
+| 21 | [Springdroid Adventure](https://adventofcode.com/2019/day/21) | [day21.rs](src/y2019/day21.rs) |
+| 22 | [Slam Shuffle](https://adventofcode.com/2019/day/22) | [day22.rs](src/y2019/day22.rs) |
+| 23 | [Category Six](https://adventofcode.com/2019/day/23) | [day23.rs](src/y2019/day23.rs) |
+| 24 | [Planet of Discord](https://adventofcode.com/2019/day/24) | [day24.rs](src/y2019/day24.rs) |
+| 25 | [Cryostasis](https://adventofcode.com/2019/day/25) | [day25.rs](src/y2019/day25.rs) |
+<!-- aoc:2019:insert-before -->
 
 </details>
 

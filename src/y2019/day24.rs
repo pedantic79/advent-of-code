@@ -314,7 +314,7 @@ mod tests {
 
         #[test]
         fn answers() {
-            let layout = generator(&aoc_harness::input!(24));
+            let layout = generator(&aoc_harness::input!(2019, 24));
 
             assert_eq!(part1(layout), ANSWERS.0);
             assert_eq!(part2(layout), ANSWERS.1);

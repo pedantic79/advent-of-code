@@ -280,7 +280,7 @@ mod tests {
 
         #[test]
         fn answers() {
-            let techniques = generator(&aoc_harness::input!(22));
+            let techniques = generator(&aoc_harness::input!(2019, 22));
 
             assert_eq!(part1(&techniques), ANSWERS.0);
             assert_eq!(part2(&techniques), ANSWERS.1);

@@ -33,7 +33,7 @@ pub fn generator(input: &str) -> Input {
 
 fn solve<F: Fn(&[u8]) -> bool>(Input { start, end }: &Input, f: F) -> usize {
     let mut start = start.clone().into_inner().unwrap();
-    let end = end.as_ref();
+    let end: &[u8] = end.as_ref();
 
     let mut count = 0;
     while &start[..] < end {
@@ -68,7 +68,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(4));
+            let output = generator(&aoc_harness::input!(2019, 4));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

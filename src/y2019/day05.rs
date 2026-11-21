@@ -1,6 +1,6 @@
 use aoc_harness::{aoc, aoc_generator};
 
-use crate::intcode::{IntCode, MachineState};
+use super::intcode::{IntCode, MachineState};
 
 #[aoc_generator(day5)]
 pub fn generator(input: &str) -> IntCode<i64> {
@@ -67,7 +67,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let input = aoc_harness::input!(5);
+            let input = aoc_harness::input!(2019, 5);
 
             assert_eq!(part1(&mut generator(&input)), ANSWERS.0);
             assert_eq!(part2(&mut generator(&input)), ANSWERS.1);

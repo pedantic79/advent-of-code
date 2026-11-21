@@ -2,10 +2,12 @@ use aoc_harness::aoc_lib;
 
 pub mod common;
 
+pub mod y2019;
 pub mod y2026;
 
 aoc_lib! {
     years = {
+        2019 => y2019,
         2026 => y2026,
     },
     default_year = 2026,

@@ -409,7 +409,7 @@ mod tests {
 
         #[test]
         fn test() {
-            let vault = generator(&aoc_harness::input!(18));
+            let vault = generator(&aoc_harness::input!(2019, 18));
 
             assert_eq!(part1(&vault), ANSWERS.0);
             assert_eq!(part2(vault), ANSWERS.1);

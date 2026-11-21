@@ -1,7 +1,7 @@
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 
-use crate::intcode::{IntCode, MachineState};
+use super::intcode::{IntCode, MachineState};
 
 #[aoc_generator(day7)]
 pub fn generator(input: &str) -> IntCode<i64> {
@@ -157,7 +157,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(7));
+            let output = generator(&aoc_harness::input!(2019, 7));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

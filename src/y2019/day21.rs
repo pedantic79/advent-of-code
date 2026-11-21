@@ -1,6 +1,6 @@
 use aoc_harness::{aoc, aoc_generator};
 
-use crate::intcode::{IntCode, MachineState};
+use super::intcode::{IntCode, MachineState};
 
 // Jump over any hole in A..=C, provided D is a safe landing: !(A && B && C) && D.
 const WALK_SCRIPT: &str = "OR A J\nAND B J\nAND C J\nNOT J J\nAND D J\nWALK\n";
@@ -156,7 +156,7 @@ mod tests {
 
         #[test]
         fn answers() {
-            let program = generator(&aoc_harness::input!(21));
+            let program = generator(&aoc_harness::input!(2019, 21));
 
             assert_eq!(part1(&program), ANSWERS.0);
             assert_eq!(part2(&program), ANSWERS.1);

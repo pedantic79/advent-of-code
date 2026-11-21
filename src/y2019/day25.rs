@@ -1,7 +1,7 @@
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::FxHashSet as HashSet;
 
-use crate::intcode::{IntCode, MachineState};
+use super::intcode::{IntCode, MachineState};
 
 // These ship items kill or trap the droid when picked up.
 const HAZARDS: [&str; 5] = [
@@ -347,7 +347,7 @@ mod tests {
 
         #[test]
         fn answers() {
-            let program = generator(&aoc_harness::input!(25));
+            let program = generator(&aoc_harness::input!(2019, 25));
 
             assert_eq!(part1(&program), ANSWERS.0);
             assert_eq!(part2(&program), ANSWERS.1);

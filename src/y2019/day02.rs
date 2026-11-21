@@ -1,6 +1,6 @@
 use aoc_harness::{aoc, aoc_generator};
 
-use crate::intcode::IntCode;
+use super::intcode::IntCode;
 
 const TARGET: i64 = 19690720;
 
@@ -117,7 +117,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(2));
+            let output = generator(&aoc_harness::input!(2019, 2));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);
