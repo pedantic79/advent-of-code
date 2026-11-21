@@ -1,6 +1,6 @@
 use aoc_harness::{aoc, aoc_generator};
 
-use super::common::MinMaxIterator;
+use crate::common::MinMaxIterator;
 use std::cmp::Ordering::{Equal, Greater, Less};
 
 #[aoc_generator(day9)]
@@ -217,7 +217,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(9)).unwrap();
+            let output = generator(&aoc_harness::input!(2020, 9)).unwrap();
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

@@ -1,8 +1,8 @@
 use aoc_harness::{aoc, aoc_generator};
 
 use nom::{
-    branch::alt, bytes::complete::tag, combinator::all_consuming, multi::fold_many1, IResult,
-    Parser,
+    IResult, Parser, branch::alt, bytes::complete::tag, combinator::all_consuming,
+    multi::fold_many1,
 };
 
 use std::collections::{HashMap, HashSet};
@@ -121,11 +121,7 @@ pub fn generator(input: &str) -> HashSet<HexCoord> {
         .into_iter()
         .filter_map(
             |(coord, count)| {
-                if count % 2 == 1 {
-                    Some(coord)
-                } else {
-                    None
-                }
+                if count % 2 == 1 { Some(coord) } else { None }
             },
         )
         .collect()
@@ -196,7 +192,7 @@ wseweeenwnesenwwwswnew";
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(24));
+            let output = generator(&aoc_harness::input!(2020, 24));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

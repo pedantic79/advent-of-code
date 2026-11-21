@@ -144,7 +144,7 @@ mod tests {
         #[test]
         // #[ignore]
         pub fn test_1() {
-            let output = generator(&aoc_harness::input!(23));
+            let output = generator(&aoc_harness::input!(2020, 23));
 
             assert_eq!(part1(&output), ANSWERS.0);
         }
@@ -152,7 +152,7 @@ mod tests {
         #[test]
         // #[ignore]
         pub fn test_2() {
-            let output = generator(&aoc_harness::input!(23));
+            let output = generator(&aoc_harness::input!(2020, 23));
 
             assert_eq!(part2(&output), ANSWERS.1);
         }

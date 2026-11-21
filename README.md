@@ -8,6 +8,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 ## Years
 
 - [2026](#y2026)
+- [2020](#y2020)
 - [2019](#y2019)
 
 <a id="y2026"></a>
@@ -17,6 +18,41 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 | Day | Puzzle | Solution |
 | --- | --- | --- |
 <!-- aoc:2026:insert-before -->
+
+</details>
+
+<a id="y2020"></a>
+<details>
+<summary><strong>2020</strong></summary>
+
+| Day | Puzzle | Solution |
+| --- | --- | --- |
+| 1 | [Report Repair](https://adventofcode.com/2020/day/1) | [day01.rs](src/y2020/day01.rs) |
+| 2 | [Password Philosophy](https://adventofcode.com/2020/day/2) | [day02.rs](src/y2020/day02.rs) |
+| 3 | [Toboggan Trajectory](https://adventofcode.com/2020/day/3) | [day03.rs](src/y2020/day03.rs) |
+| 4 | [Passport Processing](https://adventofcode.com/2020/day/4) | [day04.rs](src/y2020/day04.rs) |
+| 5 | [Binary Boarding](https://adventofcode.com/2020/day/5) | [day05.rs](src/y2020/day05.rs) |
+| 6 | [Custom Customs](https://adventofcode.com/2020/day/6) | [day06.rs](src/y2020/day06.rs) |
+| 7 | [Handy Haversacks](https://adventofcode.com/2020/day/7) | [day07.rs](src/y2020/day07.rs) |
+| 8 | [Handheld Halting](https://adventofcode.com/2020/day/8) | [day08.rs](src/y2020/day08.rs) |
+| 9 | [Encoding Error](https://adventofcode.com/2020/day/9) | [day09.rs](src/y2020/day09.rs) |
+| 10 | [Adapter Array](https://adventofcode.com/2020/day/10) | [day10.rs](src/y2020/day10.rs) |
+| 11 | [Seating System](https://adventofcode.com/2020/day/11) | [day11.rs](src/y2020/day11.rs) |
+| 12 | [Rain Risk](https://adventofcode.com/2020/day/12) | [day12.rs](src/y2020/day12.rs) |
+| 13 | [Shuttle Search](https://adventofcode.com/2020/day/13) | [day13.rs](src/y2020/day13.rs) |
+| 14 | [Docking Data](https://adventofcode.com/2020/day/14) | [day14.rs](src/y2020/day14.rs) |
+| 15 | [Rambunctious Recitation](https://adventofcode.com/2020/day/15) | [day15.rs](src/y2020/day15.rs) |
+| 16 | [Ticket Translation](https://adventofcode.com/2020/day/16) | [day16.rs](src/y2020/day16.rs) |
+| 17 | [Conway Cubes](https://adventofcode.com/2020/day/17) | [day17.rs](src/y2020/day17.rs) |
+| 18 | [Operation Order](https://adventofcode.com/2020/day/18) | [day18.rs](src/y2020/day18.rs) |
+| 19 | [Monster Messages](https://adventofcode.com/2020/day/19) | [day19.rs](src/y2020/day19.rs) |
+| 20 | [Jurassic Jigsaw](https://adventofcode.com/2020/day/20) | [day20.rs](src/y2020/day20.rs) |
+| 21 | [Allergen Assessment](https://adventofcode.com/2020/day/21) | [day21.rs](src/y2020/day21.rs) |
+| 22 | [Crab Combat](https://adventofcode.com/2020/day/22) | [day22.rs](src/y2020/day22.rs) |
+| 23 | [Crab Cups](https://adventofcode.com/2020/day/23) | [day23.rs](src/y2020/day23.rs) |
+| 24 | [Lobby Layout](https://adventofcode.com/2020/day/24) | [day24.rs](src/y2020/day24.rs) |
+| 25 | [Combo Breaker](https://adventofcode.com/2020/day/25) | [day25.rs](src/y2020/day25.rs) |
+<!-- aoc:2020:insert-before -->
 
 </details>
 

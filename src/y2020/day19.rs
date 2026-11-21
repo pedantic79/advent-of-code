@@ -4,12 +4,12 @@ use std::collections::HashMap;
 
 use arrayvec::ArrayVec;
 use nom::{
+    IResult, Parser,
     branch::alt,
     bytes::complete::tag,
     character::complete::{anychar, char},
     combinator::map,
     sequence::delimited,
-    IResult, Parser,
 };
 
 use crate::common::nom::{fold_separated_list0, nom_usize};
@@ -264,7 +264,7 @@ aabbbbbaabbbaaaaaabbbbbababaaaaabbaaabba"#;
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(19));
+            let output = generator(&aoc_harness::input!(2020, 19));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

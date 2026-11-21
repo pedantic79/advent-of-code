@@ -197,7 +197,7 @@ sqjhc mxmxvkd sbzzf (contains fish)";
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(21));
+            let output = generator(&aoc_harness::input!(2020, 21));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(&part2(&output), ANSWERS.1);

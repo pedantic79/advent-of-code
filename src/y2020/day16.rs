@@ -18,11 +18,7 @@ impl TicketRules {
                 one_l <= field && field <= one_r || two_l <= field && field <= two_r
             });
 
-            if f {
-                None
-            } else {
-                Some(*field)
-            }
+            if f { None } else { Some(*field) }
         })
     }
 
@@ -219,7 +215,7 @@ nearby tickets:
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(16));
+            let output = generator(&aoc_harness::input!(2020, 16));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

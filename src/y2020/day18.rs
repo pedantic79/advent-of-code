@@ -336,7 +336,7 @@ mod tests {
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(18));
+            let output = generator(&aoc_harness::input!(2020, 18));
 
             assert_eq!(part1_alt(&output), ANSWERS.0);
             assert_eq!(part2_alt(&output), ANSWERS.1);

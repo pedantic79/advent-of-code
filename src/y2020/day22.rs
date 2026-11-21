@@ -2,7 +2,7 @@ use aoc_harness::{aoc, aoc_generator};
 
 use std::{
     cmp::Ordering,
-    collections::{hash_map::DefaultHasher, HashSet, VecDeque},
+    collections::{HashSet, VecDeque, hash_map::DefaultHasher},
     hash::{Hash, Hasher},
 };
 
@@ -112,11 +112,7 @@ fn solve2(player1: &mut VecDeque<usize>, player2: &mut VecDeque<usize>) -> usize
         }
     }
 
-    if player1.is_empty() {
-        2
-    } else {
-        1
-    }
+    if player1.is_empty() { 2 } else { 1 }
 }
 
 #[aoc(day22, part2)]
@@ -172,7 +168,7 @@ Player 2:
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(22));
+            let output = generator(&aoc_harness::input!(2020, 22));
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);

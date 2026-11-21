@@ -26,12 +26,12 @@ type BagColor = String;
 
 mod parser {
     use nom::{
+        IResult, Parser,
         branch::alt,
         bytes::complete::tag,
         character::complete::{alpha1, char, digit1},
         combinator::{all_consuming, map, map_res},
         multi::separated_list1,
-        IResult, Parser,
     };
 
     fn numeric(s: &str) -> IResult<&str, usize> {
@@ -276,7 +276,7 @@ dark violet bags contain no other bags.";
 
         #[test]
         pub fn test() {
-            let output = generator(&aoc_harness::input!(7)).unwrap();
+            let output = generator(&aoc_harness::input!(2020, 7)).unwrap();
 
             assert_eq!(part1(&output), ANSWERS.0);
             assert_eq!(part2(&output), ANSWERS.1);
