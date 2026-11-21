@@ -1,6 +1,6 @@
 use std::{convert::Infallible, str::FromStr};
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Bingo {
@@ -166,12 +166,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day4.txt");
         const ANSWERS: (usize, usize) = (8580, 9576);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 4);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

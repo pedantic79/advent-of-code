@@ -1,6 +1,6 @@
 use std::cmp::{max, min};
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 
 fn parse_instruction(s: &str) -> isize {
     s.rsplit_once(' ').unwrap().1.parse().unwrap()
@@ -59,13 +59,6 @@ mod tests {
     use super::*;
 
     #[test]
-    pub fn test_input() {
-        println!("{:?}", generator(regression::INPUT));
-
-        // assert_eq!(generator(SAMPLE), Day24());
-    }
-
-    #[test]
     pub fn test1() {
         // assert_eq!(part1(&generator(SAMPLE)), 7);
     }
@@ -78,12 +71,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        pub const INPUT: &str = include_str!("../input/2021/day24.txt");
         const ANSWERS: (usize, usize) = (99691891979938, 27141191213911);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 24);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

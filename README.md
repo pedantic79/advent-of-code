@@ -8,6 +8,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 ## Years
 
 - [2026](#y2026)
+- [2021](#y2021)
 - [2020](#y2020)
 - [2019](#y2019)
 
@@ -18,6 +19,41 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 | Day | Puzzle | Solution |
 | --- | --- | --- |
 <!-- aoc:2026:insert-before -->
+
+</details>
+
+<a id="y2021"></a>
+<details>
+<summary><strong>2021</strong></summary>
+
+| Day | Puzzle | Solution |
+| --- | --- | --- |
+| 1 | [Sonar Sweep](https://adventofcode.com/2021/day/1) | [day01.rs](src/y2021/day01.rs) |
+| 2 | [Dive!](https://adventofcode.com/2021/day/2) | [day02.rs](src/y2021/day02.rs) |
+| 3 | [Binary Diagnostic](https://adventofcode.com/2021/day/3) | [day03.rs](src/y2021/day03.rs) |
+| 4 | [Giant Squid](https://adventofcode.com/2021/day/4) | [day04.rs](src/y2021/day04.rs) |
+| 5 | [Hydrothermal Venture](https://adventofcode.com/2021/day/5) | [day05.rs](src/y2021/day05.rs) |
+| 6 | [Lanternfish](https://adventofcode.com/2021/day/6) | [day06.rs](src/y2021/day06.rs) |
+| 7 | [The Treachery of Whales](https://adventofcode.com/2021/day/7) | [day07.rs](src/y2021/day07.rs) |
+| 8 | [Seven Segment Search](https://adventofcode.com/2021/day/8) | [day08.rs](src/y2021/day08.rs) |
+| 9 | [Smoke Basin](https://adventofcode.com/2021/day/9) | [day09.rs](src/y2021/day09.rs) |
+| 10 | [Syntax Scoring](https://adventofcode.com/2021/day/10) | [day10.rs](src/y2021/day10.rs) |
+| 11 | [Dumbo Octopus](https://adventofcode.com/2021/day/11) | [day11.rs](src/y2021/day11.rs) |
+| 12 | [Passage Pathing](https://adventofcode.com/2021/day/12) | [day12.rs](src/y2021/day12.rs) |
+| 13 | [Transparent Origami](https://adventofcode.com/2021/day/13) | [day13.rs](src/y2021/day13.rs) |
+| 14 | [Extended Polymerization](https://adventofcode.com/2021/day/14) | [day14.rs](src/y2021/day14.rs) |
+| 15 | [Chiton](https://adventofcode.com/2021/day/15) | [day15.rs](src/y2021/day15.rs) |
+| 16 | [Packet Decoder](https://adventofcode.com/2021/day/16) | [day16.rs](src/y2021/day16.rs) |
+| 17 | [Trick Shot](https://adventofcode.com/2021/day/17) | [day17.rs](src/y2021/day17.rs) |
+| 18 | [Snailfish](https://adventofcode.com/2021/day/18) | [day18.rs](src/y2021/day18.rs) |
+| 19 | [Beacon Scanner](https://adventofcode.com/2021/day/19) | [day19.rs](src/y2021/day19.rs) |
+| 20 | [Trench Map](https://adventofcode.com/2021/day/20) | [day20.rs](src/y2021/day20.rs) |
+| 21 | [Dirac Dice](https://adventofcode.com/2021/day/21) | [day21.rs](src/y2021/day21.rs) |
+| 22 | [Reactor Reboot](https://adventofcode.com/2021/day/22) | [day22.rs](src/y2021/day22.rs) |
+| 23 | [Amphipod](https://adventofcode.com/2021/day/23) | [day23.rs](src/y2021/day23.rs) |
+| 24 | [Arithmetic Logic Unit](https://adventofcode.com/2021/day/24) | [day24.rs](src/y2021/day24.rs) |
+| 25 | [Sea Cucumber](https://adventofcode.com/2021/day/25) | [day25.rs](src/y2021/day25.rs) |
+<!-- aoc:2021:insert-before -->
 
 </details>
 

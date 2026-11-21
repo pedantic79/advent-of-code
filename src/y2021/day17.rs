@@ -1,6 +1,6 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 
-use super::common::utils::parse_range;
+use crate::common::utils::parse_range;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Day17 {
@@ -131,12 +131,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day17.txt");
         const ANSWERS: (i32, usize) = (8911, 4748);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 17);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

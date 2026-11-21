@@ -5,7 +5,7 @@ use std::{
     ops::{Add, Sub},
 };
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use arrayvec::ArrayVec;
 use itertools::Itertools;
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
@@ -195,8 +195,8 @@ pub fn part2(inputs: &[Scanner]) -> C {
 
     dists
         .iter()
-        .tuple_combinations()
-        .map(|(a, b)| a.distance(b))
+        .array_combinations()
+        .map(|[a, b]| a.distance(b))
         .max()
         .unwrap()
 }
@@ -363,12 +363,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day19.txt");
         const ANSWERS: (usize, C) = (465, 12149);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 19);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

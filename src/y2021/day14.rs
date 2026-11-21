@@ -1,4 +1,4 @@
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 
 const SIZE: usize = 26;
@@ -134,12 +134,12 @@ CN -> C";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day14.txt");
         const ANSWERS: (usize, usize) = (5656, 12_271_437_788_530);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 14);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

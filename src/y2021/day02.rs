@@ -1,6 +1,6 @@
 use std::str::FromStr;
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 
 type Scalar = i32;
 
@@ -97,12 +97,12 @@ forward 2";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day2.txt");
         const ANSWERS: (i32, i32) = (2322630, 2105273490);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 2);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

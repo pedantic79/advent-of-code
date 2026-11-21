@@ -1,5 +1,5 @@
 use ahash::AHashSet as HashSet;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 
 type Coord = (isize, isize);
 
@@ -161,12 +161,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day20.txt");
         const ANSWERS: (usize, usize) = (5622, 20395);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n'); // Trims trailing newline
+            let raw = aoc_harness::input!(2021, 20);
+            let input = raw.as_str();
 
             assert_eq!(part1(&generator(input)), ANSWERS.0);
             assert_eq!(part2(&generator(input)), ANSWERS.1);

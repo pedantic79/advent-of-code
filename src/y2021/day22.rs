@@ -1,7 +1,7 @@
 use std::{convert::Infallible, str::FromStr};
 
-use super::common::utils::parse_range;
-use aoc_runner_derive::{aoc, aoc_generator};
+use crate::common::utils::parse_range;
+use aoc_harness::{aoc, aoc_generator};
 use rayon::iter::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
@@ -214,12 +214,12 @@ off x=-93533..-4276,y=-16170..68771,z=-104985..-24507";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day22.txt");
         const ANSWERS: (isize, isize) = (648023, 1_285_677_377_848_549);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 22);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

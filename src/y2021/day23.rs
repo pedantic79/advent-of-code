@@ -3,7 +3,7 @@ use std::{
     iter::from_fn,
 };
 
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 use pathfinding::prelude::dijkstra;
 
 // #############
@@ -14,8 +14,7 @@ use pathfinding::prelude::dijkstra;
 //   #C#A#B#B#
 //   #########
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-#[derive(Default)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Default)]
 pub enum Amphipod {
     Amber,
     Bronze,
@@ -24,7 +23,6 @@ pub enum Amphipod {
     #[default]
     Empty,
 }
-
 
 impl Display for Amphipod {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -390,12 +388,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day23.txt");
         const ANSWERS: (usize, usize) = (14346, 48984);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 23);
+            let input = raw.as_str();
 
             let output1 = generator1(input);
             assert_eq!(part1(&output1), ANSWERS.0);

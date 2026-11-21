@@ -1,8 +1,8 @@
 use std::str::FromStr;
 
-use super::common::utils::build_array;
+use crate::common::utils::build_array;
 use ahash::AHashMap as HashMap;
-use aoc_runner_derive::{aoc, aoc_generator};
+use aoc_harness::{aoc, aoc_generator};
 //use rustc_hash::FxHashMap as HashMap;
 
 #[derive(Debug, PartialEq, Eq, Hash, Clone, Copy, Default)]
@@ -168,12 +168,12 @@ Player 2 starting position: 8";
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day21.txt");
         const ANSWERS: (usize, usize) = (921585, 911090395997650);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 21);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);

@@ -1,7 +1,7 @@
 use std::cmp::Reverse;
 
-use super::common::utils::neighbors;
-use aoc_runner_derive::{aoc, aoc_generator};
+use crate::common::utils::neighbors;
+use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 
 #[aoc_generator(day9)]
@@ -88,12 +88,12 @@ mod tests {
     mod regression {
         use super::*;
 
-        const INPUT: &str = include_str!("../input/2021/day9.txt");
         const ANSWERS: (usize, usize) = (535, 1122700);
 
         #[test]
         pub fn test() {
-            let input = INPUT.trim_end_matches('\n');
+            let raw = aoc_harness::input!(2021, 9);
+            let input = raw.as_str();
             let output = generator(input);
 
             assert_eq!(part1(&output), ANSWERS.0);
