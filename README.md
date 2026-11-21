@@ -293,8 +293,10 @@ in `~/.adventofcode.session` (`bin/set-aoc-credentials.sh` writes it) and run
 
 Regression tests use `aoc_harness::input!(year, day)` to read the local input at
 test time. Like the runner, it accepts zero-padded filenames as a fallback and
-strips trailing newlines. Run `just watch-test 08` to rerun a day's library
-tests on file changes, or pass a test-name filter such as
+strips trailing newlines. Run `just test` to run a year's library tests,
+including regressions, or `just test 8` for one day; add `--year 2019` (or
+`-y 2019`) for a year other than `default_year`. Run `just watch-test 08` to
+rerun a day's library tests on file changes, or pass a test-name filter such as
 `just watch-test regression`.
 
 `just add-day N "Puzzle Title"` uses the harness to generate a zero-padded source

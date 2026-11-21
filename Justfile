@@ -120,6 +120,31 @@ samply day part year=default_year:
 perf day part year=default_year:
     cargo aoc-harness profile --year {{year}} --day {{day}} --part {{part}} --family solver --profiler perf
 
+# Run a year's library tests, including regressions; a day number selects that day.
+[arg("year", long="year", short="y", help="Event year")]
+[positional-arguments]
+test day="" year=default_year:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    year='{{year}}'
+    if [[ ! $year =~ ^[0-9]{4}$ ]]; then
+        echo "Expected a four-digit year, got '$year'; pass --year YYYY or set default_year in src/lib.rs" >&2
+        exit 1
+    fi
+
+    filter="y$year::"
+    day=${1:-}
+    if [[ -n $day ]]; then
+        if [[ ! $day =~ ^(day)?([0-9]{1,2})$ ]] || (( 10#${BASH_REMATCH[2]} < 1 || 10#${BASH_REMATCH[2]} > 25 )); then
+            echo "Expected a day from 1 to 25, got '$day'" >&2
+            exit 1
+        fi
+        printf -v filter 'y%s::day%02d::' "$year" "$((10#${BASH_REMATCH[2]}))"
+    fi
+
+    exec cargo test --lib --all-features -- "$filter"
+
 # Rerun matching library tests when files change; a day number selects that day of the year.
 [arg("year", long="year", short="y", help="Event year")]
 [positional-arguments]
