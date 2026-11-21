@@ -301,12 +301,16 @@ Run `just test` to run a year's library tests, including regressions, or
 than `default_year`. Run `just watch-test 08` to rerun a day's library tests on
 file changes, or pass a test-name filter such as `just watch-test regression`.
 
-`just add-day N "Puzzle Title"` uses the harness to generate a zero-padded source
-file such as `src/y2026/day02.rs` from [the package template](templates/day.rs),
-makes the module public, and adds a row to the year's table above. Omit the title
-to use `Day N` until the puzzle's title is known, and omit `N` to add the day
-after the latest source file. Recipes that work on one year use `default_year`
-unless given `--year` (or `-y`), as in `just add-day 3 --year 2019`; run
+`just add-day N` uses the harness to generate a zero-padded source file such as
+`src/y2026/day02.rs` from [the package template](templates/day.rs) and makes the
+module public; omit `N` to add the day after the latest source file. If the
+puzzle has already unlocked, it also fetches the title from adventofcode.com and
+adds the day to the year's table above in day order. A day generated before its
+midnight-ET unlock gets no row; once it unlocks, run `just readme-day N` to add
+one (pass the title as a second argument to skip the fetch, and omit `N` to use
+the latest source file). Recipes
+that work on one year use `default_year` unless given `--year` (or `-y`), as in
+`just add-day 3 --year 2019`; run
 `just --list` to see which. To preview the underlying harness changes, run
 `cargo aoc-harness generate --day N --dry-run`.
 
@@ -318,7 +322,7 @@ unless given `--year` (or `-y`), as in `just add-day 3 --year 2019`; run
 3. Add the year to the top of the index above, add its `<details open>` section
    above the previous year with an `<!-- aoc:YYYY:insert-before -->` line after
    its table, and remove `open` from the previous year's section.
-4. Run `just add-day 1 "Puzzle Title"`.
+4. Run `just add-day 1`.
 
 See:
 
