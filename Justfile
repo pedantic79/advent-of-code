@@ -125,7 +125,10 @@ readme-day day="" title="" year=default_year:
             echo "$year day $day has not unlocked yet; pass its title or wait until $(date -r "$unlock" '+%Y-%m-%d %H:%M %Z')" >&2
             exit 1
         fi
-        title=$(curl -fsSL "$url" | perl -ne '
+        # Identify the request in the same product (contact) format as aoc-harness's downloads.
+        curl_version=$(curl --version | awk 'NR == 1 { print $2 }')
+        user_agent="advent-of-code-justfile (https://github.com/pedantic79/advent-of-code) curl/$curl_version"
+        title=$(curl -fsSL -A "$user_agent" "$url" | perl -ne '
             next unless m{<h2>--- Day \d+: (.*?) ---</h2>};
             $_ = $1;
             s/&quot;/"/g; s/&#39;|&apos;/\x27/g; s/&lt;/</g; s/&gt;/>/g; s/&amp;/&/g;
