@@ -146,9 +146,9 @@ dependencies = [
 
 [[package]]
 name = "aoc-harness-macros"
-version = "0.3.1"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c2c2c9087f9cfba3b23b8d8a1739036de73a41430c71b0ef58d869078d7634ae"
+checksum = "09e4758d344d95a3718863fbc76d45f4dca12a0936208a81e75b1d9234013b5a"
 dependencies = [
  "proc-macro2",
  "quote",
