@@ -298,7 +298,9 @@ zero-padded filenames as a fallback and strips trailing newlines.
 
 Run `just test` to run a year's library tests, including regressions, or
 `just test 8` for one day; add `--year 2019` (or `-y 2019`) for a year other
-than `default_year`. Run `just watch-test 08` to rerun a day's library tests on
+than `default_year`. Run `just regression` to run only a year's regression
+tests, `just regression 8` for one day, or `just regression --year all` to check
+every year's answers. Run `just watch-test 08` to rerun a day's library tests on
 file changes, or pass a test-name filter such as `just watch-test regression`.
 
 `just add-day N` uses the harness to generate a zero-padded source file such as

@@ -4,18 +4,16 @@ _default:
 # Event year used when a recipe's --year option is omitted: aoc_lib!'s default_year in src/lib.rs.
 default_year := `perl -0777 -ne 'if (/\bdefault_year\s*=\s*([0-9]{4})/) { print $1 } elsif (/\byears\s*=\s*\{\s*([0-9]{4})\s*=>/) { print $1 } elsif (/\byear\s*=\s*([0-9]{4})/) { print $1 }' src/lib.rs 2>/dev/null || true`
 
-# Generate a day (default: the day after the year's latest source file), adding its README row if the puzzle has unlocked.
-[arg("year", long="year", short="y", help="Event year")]
+# Generate a day (default: the next one), adding its README row if the puzzle has unlocked.
+[group("-y/--year YYYY picks the year")]
+[arg("year", long="year", short="y", pattern="[0-9]{4}", help="Event year")]
+[arg("day", pattern="((day)?(0?[1-9]|1[0-9]|2[0-5]))?", help="Day from 1 to 25, as 8, 08, day8, or day08")]
 [positional-arguments]
 add-day day="" year=default_year: _ensure-submodule-branches
     #!/usr/bin/env bash
     set -euo pipefail
 
     year='{{year}}'
-    if [[ ! $year =~ ^[0-9]{4}$ ]]; then
-        echo "Expected a four-digit year, got '$year'; pass --year YYYY or set default_year in src/lib.rs" >&2
-        exit 1
-    fi
 
     dir=src/y$year
     if [[ -f $dir/mod.rs ]]; then
@@ -28,6 +26,7 @@ add-day day="" year=default_year: _ensure-submodule-branches
     fi
 
     day=${1:-}
+    day=${day#day}
     if [[ -z $day ]]; then
         for ((last = 25; last > 0; last--)); do
             printf -v padded '%02d' "$last"
@@ -35,12 +34,11 @@ add-day day="" year=default_year: _ensure-submodule-branches
                 break
             fi
         done
+        if (( last == 25 )); then
+            echo "$dir already has all 25 days" >&2
+            exit 1
+        fi
         day=$((last + 1))
-    fi
-
-    if [[ ! $day =~ ^[0-9]{1,2}$ ]] || (( 10#$day < 1 || 10#$day > 25 )); then
-        echo "Expected a day from 1 to 25, got '$day'" >&2
-        exit 1
     fi
     day=$((10#$day))
     printf -v module 'day%02d' "$day"
@@ -70,17 +68,16 @@ add-day day="" year=default_year: _ensure-submodule-branches
     fi
 
 # Add a solved day's README row (default: the year's latest source file), fetching the puzzle title unless given.
-[arg("year", long="year", short="y", help="Event year")]
+[group("-y/--year YYYY picks the year")]
+[arg("year", long="year", short="y", pattern="[0-9]{4}", help="Event year")]
+[arg("day", pattern="((day)?(0?[1-9]|1[0-9]|2[0-5]))?", help="Day from 1 to 25, as 8, 08, day8, or day08")]
+[arg("title", help="Puzzle title; fetched from adventofcode.com if omitted")]
 [positional-arguments]
 readme-day day="" title="" year=default_year:
     #!/usr/bin/env bash
     set -euo pipefail
 
     year='{{year}}'
-    if [[ ! $year =~ ^[0-9]{4}$ ]]; then
-        echo "Expected a four-digit year, got '$year'; pass --year YYYY or set default_year in src/lib.rs" >&2
-        exit 1
-    fi
 
     marker="<!-- aoc:$year:insert-before -->"
     if ! grep -qF -- "$marker" README.md; then
@@ -90,6 +87,7 @@ readme-day day="" title="" year=default_year:
 
     dir=src/y$year
     day=${1:-}
+    day=${day#day}
     if [[ -z $day ]]; then
         for ((day = 25; day > 0; day--)); do
             printf -v padded '%02d' "$day"
@@ -99,11 +97,6 @@ readme-day day="" title="" year=default_year:
             echo "No day sources in $dir; run just add-day first" >&2
             exit 1
         fi
-    fi
-
-    if [[ ! $day =~ ^[0-9]{1,2}$ ]] || (( 10#$day < 1 || 10#$day > 25 )); then
-        echo "Expected a day from 1 to 25, got '$day'" >&2
-        exit 1
     fi
     day=$((10#$day))
     printf -v module 'day%02d' "$day"
@@ -193,70 +186,104 @@ commit-input:
     git push
 
 # Profile a day's solver for one part with Samply.
-[arg("year", long="year", short="y", help="Event year")]
+[group("-y/--year YYYY picks the year")]
+[arg("year", long="year", short="y", pattern="[0-9]{4}", help="Event year")]
+[arg("day", pattern="(day)?(0?[1-9]|1[0-9]|2[0-5])", help="Day from 1 to 25, as 8, 08, day8, or day08")]
+[arg("part", pattern="1|2", help="Puzzle part")]
 samply day part year=default_year:
-    cargo aoc-harness profile --year {{year}} --day {{day}} --part {{part}} --family solver --profiler samply
+    cargo aoc-harness profile --year {{year}} --day {{trim_start_match(day, "day")}} --part {{part}} --family solver --profiler samply
 
 # Profile a day's solver for one part with Linux perf.
-[arg("year", long="year", short="y", help="Event year")]
+[group("-y/--year YYYY picks the year")]
+[arg("year", long="year", short="y", pattern="[0-9]{4}", help="Event year")]
+[arg("day", pattern="(day)?(0?[1-9]|1[0-9]|2[0-5])", help="Day from 1 to 25, as 8, 08, day8, or day08")]
+[arg("part", pattern="1|2", help="Puzzle part")]
 perf day part year=default_year:
-    cargo aoc-harness profile --year {{year}} --day {{day}} --part {{part}} --family solver --profiler perf
+    cargo aoc-harness profile --year {{year}} --day {{trim_start_match(day, "day")}} --part {{part}} --family solver --profiler perf
 
 # Run a year's library tests, including regressions; a day number selects that day.
-[arg("year", long="year", short="y", help="Event year")]
+[group("-y/--year YYYY picks the year")]
+[arg("year", long="year", short="y", pattern="[0-9]{4}", help="Event year")]
+[arg("day", pattern="((day)?(0?[1-9]|1[0-9]|2[0-5]))?", help="Day from 1 to 25, as 8, 08, day8, or day08")]
 [positional-arguments]
 test day="" year=default_year:
     #!/usr/bin/env bash
     set -euo pipefail
 
     year='{{year}}'
-    if [[ ! $year =~ ^[0-9]{4}$ ]]; then
-        echo "Expected a four-digit year, got '$year'; pass --year YYYY or set default_year in src/lib.rs" >&2
-        exit 1
-    fi
-
     filter="y$year::"
     day=${1:-}
+    day=${day#day}
     if [[ -n $day ]]; then
-        if [[ ! $day =~ ^(day)?([0-9]{1,2})$ ]] || (( 10#${BASH_REMATCH[2]} < 1 || 10#${BASH_REMATCH[2]} > 25 )); then
-            echo "Expected a day from 1 to 25, got '$day'" >&2
-            exit 1
-        fi
-        printf -v filter 'y%s::day%02d::' "$year" "$((10#${BASH_REMATCH[2]}))"
+        printf -v filter 'y%s::day%02d::' "$year" "$((10#$day))"
     fi
 
     exec cargo test --lib --all-features -- "$filter"
 
+# Run only the regression tests, which check answers on the real inputs; a day number selects that day.
+[group("-y/--year YYYY picks the year")]
+[arg("year", long="year", short="y", pattern="[0-9]{4}|all", help="Event year, or all")]
+[arg("day", pattern="((day)?(0?[1-9]|1[0-9]|2[0-5]))?", help="Day from 1 to 25, as 8, 08, day8, or day08")]
+[positional-arguments]
+regression day="" year=default_year:
+    #!/usr/bin/env bash
+    set -euo pipefail
+
+    year='{{year}}'
+    year_pattern=$year
+    if [[ $year == all ]]; then
+        year_pattern='[0-9]{4}'
+    fi
+
+    day_pattern='[0-9]{2}'
+    day=${1:-}
+    day=${day#day}
+    if [[ -n $day ]]; then
+        printf -v day_pattern '%02d' "$((10#$day))"
+    fi
+
+    # libtest filters only match any one substring, so list the tests and pick the regressions by name.
+    tests=()
+    while IFS= read -r name; do
+        tests+=("$name")
+    done < <(cargo test --lib --all-features -- --list \
+        | sed -nE "s/^(y${year_pattern}::day${day_pattern}::tests::regression::[^:]+): test$/\1/p")
+
+    if (( ${#tests[@]} == 0 )); then
+        echo "No regression tests match year '$year'${day:+ day $day}" >&2
+        exit 1
+    fi
+
+    exec cargo test --lib --all-features -- --exact "${tests[@]}"
+
 # Rerun matching library tests when files change; a day number selects that day of the year.
-[arg("year", long="year", short="y", help="Event year")]
+[group("-y/--year YYYY picks the year")]
+[arg("year", long="year", short="y", pattern="[0-9]{4}", help="Event year")]
+[arg("filter", help="Test-name filter, or a day from 1 to 25 as 8, 08, day8, or day08")]
 [positional-arguments]
 watch-test filter year=default_year:
     #!/usr/bin/env bash
+    set -euo pipefail
+
     export AOC_TEST_FILTER="$1"
-    if [[ $1 =~ ^(day)?([0-9]{1,2})$ ]]; then
+    if [[ $1 =~ ^(day)?(0?[1-9]|1[0-9]|2[0-5])$ ]]; then
         printf -v AOC_TEST_FILTER 'y%s::day%02d::' '{{year}}' "$((10#${BASH_REMATCH[2]}))"
     fi
 
-    exec cargo watch -x 'test --lib -- --no-capture --test-threads=1 "$AOC_TEST_FILTER"'
+    exec cargo watch -x 'test --lib --all-features -- --no-capture --test-threads=1 "$AOC_TEST_FILTER"'
 
 # Wait for a day's puzzle to unlock, download its input, and add its README row.
-[arg("year", long="year", short="y", help="Event year")]
+[group("-y/--year YYYY picks the year")]
+[arg("year", long="year", short="y", pattern="[0-9]{4}", help="Event year")]
+[arg("day", pattern="(day)?(0?[1-9]|1[0-9]|2[0-5])", help="Day from 1 to 25, as 8, 08, day8, or day08")]
 [positional-arguments]
 wait-get-input day year=default_year:
     #!/usr/bin/env bash
     set -euo pipefail
 
     year='{{year}}'
-    if [[ ! $year =~ ^[0-9]{4}$ ]]; then
-        echo "Expected a four-digit year, got '$year'; pass --year YYYY or set default_year in src/lib.rs" >&2
-        exit 1
-    fi
     day=$1
-    if [[ ! $day =~ ^[0-9]{1,2}$ ]] || (( 10#$day < 1 || 10#$day > 25 )); then
-        echo "Expected a day from 1 to 25, got '$day'" >&2
-        exit 1
-    fi
-    day=$((10#$day))
+    day=$((10#${day#day}))
 
     # Puzzles unlock at midnight EST (05:00 UTC); wait a few seconds past it.
     unlock=$(perl -MTime::Local -e 'print timegm(0, 0, 5, $ARGV[1], 11, $ARGV[0])' "$year" "$day")
