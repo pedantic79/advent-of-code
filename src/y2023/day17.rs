@@ -1,248 +1,104 @@
 use aoc_harness::{aoc, aoc_generator};
-use itertools::Itertools;
-use pathfinding::directed::dijkstra::dijkstra;
+
+/// Ring size for Dial's bucket queue; must exceed the largest single move cost.
+const BUCKETS: usize = 128;
+const MASK: usize = BUCKETS - 1;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Grid {
-    grid: Vec<Vec<u8>>,
-}
-
-impl Grid {
-    fn get_cost(&self, (y, x): (usize, usize)) -> Option<usize> {
-        self.grid.get(y)?.get(x).copied().map(From::from)
-    }
-
-    #[allow(unused)]
-    fn debug_grid(&self, ms: &[Movement]) {
-        for (r, row) in self.grid.iter().enumerate() {
-            for (c, cell) in row.iter().enumerate() {
-                if let Some(m) = ms.iter().find(|m| m.pos == (r, c)) {
-                    let sym = match m.dir {
-                        Direction::North => '^',
-                        Direction::West => '<',
-                        Direction::South => 'v',
-                        Direction::East => '>',
-                        Direction::None => '?',
-                    };
-                    print!("{sym}");
-                } else {
-                    print!("{cell}",);
-                }
-            }
-            println!();
-        }
-    }
-}
-
-#[derive(Debug, PartialEq, Eq, Hash, Clone, Copy)]
-enum Direction {
-    North,
-    West,
-    South,
-    East,
-    None,
-}
-
-impl Direction {
-    fn ninety_turn(&self) -> [Direction; 2] {
-        match self {
-            Direction::North | Direction::South => [Direction::East, Direction::West],
-            Direction::West | Direction::East => [Direction::North, Direction::South],
-            Direction::None => panic!("we should not call ninety_turn on a None"),
-        }
-    }
-
-    fn next_pos(&self, (y, x): (usize, usize)) -> (usize, usize) {
-        match self {
-            Direction::North => (y.wrapping_sub(1), x),
-            Direction::West => (y, x.wrapping_sub(1)),
-            Direction::South => (y + 1, x),
-            Direction::East => (y, x + 1),
-            Direction::None => panic!("we should not call get_cost on a None"),
-        }
-    }
-
-    fn reverse(&self) -> Self {
-        match self {
-            Direction::North => Direction::South,
-            Direction::West => Direction::East,
-            Direction::South => Direction::North,
-            Direction::East => Direction::West,
-            Direction::None => Direction::None,
-        }
-    }
+    cells: Vec<u8>,
+    width: usize,
+    height: usize,
 }
 
 #[aoc_generator(day17)]
 pub fn generator(input: &str) -> Grid {
-    let grid = input
-        .lines()
-        .map(|line| line.bytes().map(|b| b - b'0').collect())
-        .collect();
+    let mut width = 0;
+    let mut cells = Vec::with_capacity(input.len());
+    for line in input.lines() {
+        width = line.len();
+        cells.extend(line.bytes().map(|b| b - b'0'));
+    }
+    let height = cells.len() / width.max(1);
 
-    Grid { grid }
+    Grid {
+        cells,
+        width,
+        height,
+    }
 }
 
-#[derive(Debug, PartialEq, Eq, Hash, Clone, Copy)]
-pub struct Movement {
-    dir: Direction,
-    repeat: usize,
-    pos: (usize, usize),
+/// Dijkstra over `(cell, axis of the last move)` states, where each edge turns
+/// 90° and then moves `min..=max` cells in a straight line.
+///
+/// State index is `cell * 2 + axis` (0 = horizontal, 1 = vertical). Edge costs
+/// are bounded by `9 * max`, so a ring of `BUCKETS` buckets is a monotone queue.
+fn solve(grid: &Grid, min: usize, max: usize) -> Option<u32> {
+    let (width, height) = (grid.width, grid.height);
+    let target = grid.cells.len().checked_sub(1)?;
+    assert!(9 * max < BUCKETS, "move cost may exceed the bucket ring");
+
+    let mut dist = vec![u32::MAX; grid.cells.len() * 2];
+    let mut buckets = vec![Vec::new(); BUCKETS];
+    // The start may leave along either axis.
+    dist[0] = 0;
+    dist[1] = 0;
+    buckets[0].extend([0u32, 1]);
+    let mut pending = 2usize;
+    let mut cost = 0u32;
+
+    while pending > 0 {
+        let slot = cost as usize & MASK;
+        while let Some(state) = buckets[slot].pop() {
+            pending -= 1;
+            let state = state as usize;
+            if dist[state] != cost {
+                continue;
+            }
+            let pos = state >> 1;
+            if pos == target {
+                return Some(cost);
+            }
+
+            let axis = (state & 1) ^ 1;
+            let (row, col) = (pos / width, pos % width);
+            let (stride, forward, backward) = if axis == 0 {
+                (1, width - 1 - col, col)
+            } else {
+                (width, height - 1 - row, row)
+            };
+
+            for (limit, delta) in [(forward, stride), (backward, stride.wrapping_neg())] {
+                let mut p = pos;
+                let mut next = cost;
+                for step in 1..=max.min(limit) {
+                    p = p.wrapping_add(delta);
+                    next += u32::from(grid.cells[p]);
+                    if step >= min {
+                        let s = p * 2 + axis;
+                        if next < dist[s] {
+                            dist[s] = next;
+                            buckets[next as usize & MASK].push(s as u32);
+                            pending += 1;
+                        }
+                    }
+                }
+            }
+        }
+        cost += 1;
+    }
+
+    None
 }
 
 #[aoc(day17, part1)]
-pub fn part1(inputs: &Grid) -> usize {
-    let height = inputs.grid.len();
-    let width = inputs.grid[0].len();
-
-    let ans = dijkstra(
-        &Movement {
-            dir: Direction::None,
-            repeat: 0,
-            pos: (0, 0),
-        },
-        |m| {
-            if m.repeat == 3 {
-                m.dir
-                    .ninety_turn()
-                    .into_iter()
-                    .filter_map(|d| {
-                        let new_pos = d.next_pos(m.pos);
-                        let cost = inputs.get_cost(new_pos)?;
-
-                        Some((
-                            Movement {
-                                dir: d,
-                                repeat: 1,
-                                pos: new_pos,
-                            },
-                            cost,
-                        ))
-                    })
-                    .collect_vec()
-            } else {
-                [
-                    Direction::North,
-                    Direction::West,
-                    Direction::South,
-                    Direction::East,
-                ]
-                .into_iter()
-                .filter_map(|d| {
-                    if m.dir.reverse() == d {
-                        return None;
-                    }
-
-                    let repeat = if m.dir == d { m.repeat + 1 } else { 1 };
-                    let new_pos = d.next_pos(m.pos);
-                    let cost = inputs.get_cost(new_pos)?;
-
-                    Some((
-                        Movement {
-                            dir: d,
-                            repeat,
-                            pos: new_pos,
-                        },
-                        cost,
-                    ))
-                })
-                .collect_vec()
-            }
-        },
-        |m| m.pos == (height - 1, width - 1),
-    )
-    .unwrap();
-
-    // inputs.debug_grid(&ans.0);
-    // println!("{:?}", ans.0);
-
-    ans.1
+pub fn part1(grid: &Grid) -> Option<u32> {
+    solve(grid, 1, 3)
 }
 
 #[aoc(day17, part2)]
-pub fn part2(inputs: &Grid) -> usize {
-    let height = inputs.grid.len();
-    let width = inputs.grid[0].len();
-
-    let ans = dijkstra(
-        &Movement {
-            dir: Direction::None,
-            repeat: 0,
-            pos: (0, 0),
-        },
-        |m| {
-            if m.repeat < 4 && m.dir != Direction::None {
-                [m.dir]
-                    .into_iter()
-                    .filter_map(|d| {
-                        let new_pos = d.next_pos(m.pos);
-                        let cost = inputs.get_cost(new_pos)?;
-
-                        Some((
-                            Movement {
-                                dir: d,
-                                repeat: m.repeat + 1,
-                                pos: new_pos,
-                            },
-                            cost,
-                        ))
-                    })
-                    .collect_vec()
-            } else if m.repeat == 10 && m.dir != Direction::None {
-                m.dir
-                    .ninety_turn()
-                    .into_iter()
-                    .filter_map(|d| {
-                        let new_pos = d.next_pos(m.pos);
-                        let cost = inputs.get_cost(new_pos)?;
-
-                        Some((
-                            Movement {
-                                dir: d,
-                                repeat: 1,
-                                pos: new_pos,
-                            },
-                            cost,
-                        ))
-                    })
-                    .collect_vec()
-            } else {
-                [
-                    Direction::North,
-                    Direction::West,
-                    Direction::South,
-                    Direction::East,
-                ]
-                .into_iter()
-                .filter_map(|d| {
-                    if m.dir.reverse() == d {
-                        return None;
-                    }
-
-                    let repeat = if m.dir == d { m.repeat + 1 } else { 1 };
-                    let new_pos = d.next_pos(m.pos);
-                    let cost = inputs.get_cost(new_pos)?;
-
-                    Some((
-                        Movement {
-                            dir: d,
-                            repeat,
-                            pos: new_pos,
-                        },
-                        cost,
-                    ))
-                })
-                .collect_vec()
-            }
-        },
-        |m| m.repeat > 3 && m.pos == (height - 1, width - 1),
-    )
-    .unwrap();
-
-    // inputs.debug_grid(&ans.0);
-    // println!("{:?}", ans.0);
-
-    ans.1
+pub fn part2(grid: &Grid) -> Option<u32> {
+    solve(grid, 4, 10)
 }
 
 #[cfg(test)]
@@ -265,14 +121,14 @@ mod tests {
 
     #[test]
     pub fn input_test() {
-        println!("{:?}", generator(SAMPLE));
-
-        // assert_eq!(generator(SAMPLE), Object());
+        let grid = generator(SAMPLE);
+        assert_eq!((grid.width, grid.height), (13, 13));
+        assert_eq!(&grid.cells[..4], &[2, 4, 1, 3]);
     }
 
     #[test]
     pub fn part1_test() {
-        assert_eq!(part1(&generator(SAMPLE)), 102);
+        assert_eq!(part1(&generator(SAMPLE)), Some(102));
     }
 
     #[test]
@@ -282,14 +138,20 @@ mod tests {
 999999999991
 999999999991
 999999999991";
-        assert_eq!(part2(&generator(SAMPLE)), 94);
-        assert_eq!(part2(&generator(SAMPLE2)), 71);
+        assert_eq!(part2(&generator(SAMPLE)), Some(94));
+        assert_eq!(part2(&generator(SAMPLE2)), Some(71));
+    }
+
+    #[test]
+    pub fn part2_unreachable_test() {
+        // Too narrow for any 4..=10 run to land on the corner.
+        assert_eq!(part2(&generator("11\n11")), None);
     }
 
     mod regression {
         use super::*;
 
-        const ANSWERS: (usize, usize) = (791, 900);
+        const ANSWERS: (u32, u32) = (791, 900);
 
         #[test]
         pub fn test() {
@@ -297,8 +159,8 @@ mod tests {
             let input = raw.as_str();
             let output = generator(input);
 
-            assert_eq!(part1(&output), ANSWERS.0);
-            assert_eq!(part2(&output), ANSWERS.1);
+            assert_eq!(part1(&output), Some(ANSWERS.0));
+            assert_eq!(part2(&output), Some(ANSWERS.1));
         }
     }
 }
