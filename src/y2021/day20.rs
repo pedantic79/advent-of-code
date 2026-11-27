@@ -1,125 +1,104 @@
-use ahash::AHashSet as HashSet;
 use aoc_harness::{aoc, aoc_generator};
-
-type Coord = (isize, isize);
 
 #[derive(Debug, PartialEq)]
 pub struct Day20 {
-    enhancement: Vec<bool>,
-    image: Image,
-}
-
-#[derive(Debug, PartialEq, Clone)]
-struct Image {
-    image: HashSet<Coord>,
-    min_x: isize,
-    min_y: isize,
-    max_x: isize,
-    max_y: isize,
-}
-
-impl Image {
-    fn get(&self, p: Coord, flip: bool) -> bool {
-        (flip && (p.0 < self.min_y || p.0 > self.max_y || p.1 < self.min_x || p.1 > self.max_x))
-            || self.image.contains(&p)
-    }
-
-    fn extract_zone(&self, row: isize, col: isize, flip: bool) -> usize {
-        [
-            (-1, -1),
-            (-1, 0),
-            (-1, 1),
-            (0, -1),
-            (0, 0),
-            (0, 1),
-            (1, -1),
-            (1, 0),
-            (1, 1),
-        ]
-        .iter()
-        .map(|(dy, dx)| (row + dy, col + dx))
-        .map(|p| usize::from(self.get(p, flip)))
-        .fold(0, |acc, n| acc * 2 + n)
-    }
+    /// Output pixel for each 9-bit neighbourhood index.
+    enhancement: [u8; 512],
+    /// Row-major 0/1 pixels of the input image.
+    pixels: Vec<u8>,
+    width: usize,
+    height: usize,
 }
 
 #[aoc_generator(day20)]
-pub fn generator(input: &str) -> Day20 {
-    let (a, b) = input.split_once("\n\n").unwrap();
-    let enhancement: Vec<_> = a.chars().map(|c| c == '#').collect();
+pub fn generator(input: &[u8]) -> Option<Day20> {
+    let split = input.windows(2).position(|w| w == b"\n\n")?;
+    let (rule, image) = (&input[..split], &input[split + 2..]);
+    let enhancement: [u8; 512] = rule
+        .iter()
+        .map(|&b| u8::from(b == b'#'))
+        .collect::<Vec<_>>()
+        .try_into()
+        .ok()?;
 
-    let image = b
-        .lines()
-        .enumerate()
-        .flat_map(|(r, l)| {
-            l.chars().enumerate().filter_map(move |(c, ch)| {
-                if ch == '#' {
-                    Some((r as isize, c as isize))
-                } else {
-                    None
-                }
-            })
-        })
-        .collect::<HashSet<_>>();
-
-    let (min_y, max_y) = (0, b.lines().next().unwrap().len() as isize);
-    let (min_x, max_x) = (min_y, b.lines().count() as isize);
-
-    Day20 {
-        enhancement,
-        image: Image {
-            image,
-            min_x,
-            min_y,
-            max_x,
-            max_y,
-        },
+    let rows: Vec<&[u8]> = image
+        .split(|&b| b == b'\n')
+        .filter(|l| !l.is_empty())
+        .collect();
+    let width = rows.first()?.len();
+    if rows.iter().any(|r| r.len() != width) {
+        return None;
     }
+    let pixels = rows
+        .iter()
+        .flat_map(|r| r.iter().map(|&b| u8::from(b == b'#')))
+        .collect();
+
+    Some(Day20 {
+        enhancement,
+        pixels,
+        width,
+        height: rows.len(),
+    })
 }
 
-fn tick(lookup: &[bool], image: &Image, flip: bool) -> Image {
-    let mut new_image = HashSet::default();
-    let min_y = image.min_y - 1;
-    let max_y = image.max_y + 1;
-    let min_x = image.min_x - 1;
-    let max_x = image.max_x + 1;
+/// Enhances the image `steps` times and counts lit pixels, or returns `None`
+/// when the infinite background is lit at the end.
+///
+/// The image lives in a fixed buffer padded by `steps + 1` cells per side.
+/// After `k` steps only the input region grown by `k` cells can differ from
+/// the infinite background, so each step recomputes just that region and
+/// fills the rest of the buffer with the new background value.
+fn solve(input: &Day20, steps: usize) -> Option<usize> {
+    let pad = steps + 1;
+    let stride = input.width + 2 * pad;
+    let rows = input.height + 2 * pad;
 
-    for y in min_y..=max_y {
-        for x in min_x..=max_x {
-            let pos = image.extract_zone(y, x, lookup[0] && flip);
+    let mut cur = vec![0u8; stride * rows];
+    for (y, row) in input.pixels.chunks_exact(input.width).enumerate() {
+        let start = (y + pad) * stride + pad;
+        cur[start..start + input.width].copy_from_slice(row);
+    }
+    let mut next = vec![0u8; stride * rows];
+    let mut background = 0u8;
 
-            if lookup[pos] {
-                new_image.insert((y, x));
+    for k in 1..=steps {
+        let new_background = input.enhancement[if background == 0 { 0 } else { 511 }];
+        next.fill(new_background);
+
+        let (y0, y1) = (pad - k, pad + input.height + k);
+        let (x0, x1) = (pad - k, pad + input.width + k);
+        for y in y0..y1 {
+            let up = &cur[(y - 1) * stride..y * stride];
+            let mid = &cur[y * stride..(y + 1) * stride];
+            let down = &cur[(y + 1) * stride..(y + 2) * stride];
+            let column = |x: usize| {
+                (usize::from(up[x]) << 6) | (usize::from(mid[x]) << 3) | usize::from(down[x])
+            };
+
+            let out = &mut next[y * stride..(y + 1) * stride];
+            let mut index = (column(x0 - 1) << 1) | column(x0);
+            for (x, pixel) in (x0..x1).zip(&mut out[x0..x1]) {
+                index = ((index << 1) & 0b110_110_110) | column(x + 1);
+                *pixel = input.enhancement[index];
             }
         }
+
+        std::mem::swap(&mut cur, &mut next);
+        background = new_background;
     }
 
-    Image {
-        image: new_image,
-        min_x,
-        max_x,
-        min_y,
-        max_y,
-    }
-}
-
-fn solve<const N: usize>(inputs: &Day20) -> usize {
-    let mut image = inputs.image.clone();
-
-    for x in 0..N {
-        image = tick(&inputs.enhancement, &image, x % 2 == 1);
-    }
-    image.image.len()
+    (background == 0).then(|| cur.iter().map(|&p| usize::from(p)).sum())
 }
 
 #[aoc(day20, part1)]
-pub fn part1(inputs: &Day20) -> usize {
-    solve::<2>(inputs)
+pub fn part1(input: &Day20) -> Option<usize> {
+    solve(input, 2)
 }
 
 #[aoc(day20, part2)]
-pub fn part2(inputs: &Day20) -> usize {
-    solve::<50>(inputs)
+pub fn part2(input: &Day20) -> Option<usize> {
+    solve(input, 50)
 }
 
 #[cfg(test)]
@@ -134,28 +113,40 @@ mod tests {
 ..#..
 ..###";
 
-    #[test]
-    pub fn test_input() {
-        println!("{:?}", generator(SAMPLE));
-
-        // assert_eq!(generator(SAMPLE), Object());
+    fn sample() -> Day20 {
+        generator(SAMPLE.as_bytes()).unwrap()
     }
 
     #[test]
-    pub fn test_extract() {
-        let d = generator(SAMPLE);
+    pub fn test_generator() {
+        let d = sample();
+        assert_eq!((d.width, d.height), (5, 5));
+        assert_eq!(d.pixels.iter().filter(|&&p| p == 1).count(), 10);
+        assert_eq!(d.enhancement[34], 1);
+    }
 
-        assert_eq!(d.image.extract_zone(2, 2, false), 34)
+    /// A rule that lights the empty neighbourhood makes the infinite
+    /// background blink; it must be dark again after an even step count.
+    #[test]
+    pub fn test_blinking_background() {
+        let mut d = sample();
+        d.enhancement[0] = 1;
+        d.enhancement[511] = 0;
+        assert_eq!(solve(&d, 1), None);
+        assert!(solve(&d, 2).is_some());
+
+        d.enhancement[511] = 1;
+        assert_eq!(solve(&d, 2), None);
     }
 
     #[test]
     pub fn test1() {
-        assert_eq!(part1(&generator(SAMPLE)), 35);
+        assert_eq!(part1(&sample()), Some(35));
     }
 
     #[test]
     pub fn test2() {
-        assert_eq!(part2(&generator(SAMPLE)), 3351);
+        assert_eq!(part2(&sample()), Some(3351));
     }
 
     mod regression {
@@ -166,10 +157,10 @@ mod tests {
         #[test]
         pub fn test() {
             let raw = aoc_harness::input!(20);
-            let input = raw.as_str();
+            let input = generator(raw.as_bytes()).unwrap();
 
-            assert_eq!(part1(&generator(input)), ANSWERS.0);
-            assert_eq!(part2(&generator(input)), ANSWERS.1);
+            assert_eq!(part1(&input), Some(ANSWERS.0));
+            assert_eq!(part2(&input), Some(ANSWERS.1));
         }
     }
 }
