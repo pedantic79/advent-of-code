@@ -75,8 +75,6 @@ fn merge_ranges(mut ranges: Vec<Range>) -> Vec<Range> {
     disjoint_ranges.push(ranges[0]);
 
     for current in ranges[1..].iter().copied() {
-        eprintln!("Current range: {:?}", current);
-        eprintln!("Disjoint ranges: {:?}", disjoint_ranges);
         // We only need to check the last range in disjoint_ranges for overlap
         let last = disjoint_ranges.last_mut().unwrap();
 
