@@ -1,6 +1,6 @@
+use ahash::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
-
-use std::collections::{HashMap, HashSet};
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 use num::integer::Roots;
 

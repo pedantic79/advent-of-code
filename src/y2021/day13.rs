@@ -1,9 +1,9 @@
 use std::mem::swap;
 
 use crate::common::utils::parse_pair;
-use ahash::AHashSet as HashSet;
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
+use rustc_hash::FxHashSet as HashSet;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Object {

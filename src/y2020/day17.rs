@@ -1,10 +1,8 @@
+use ahash::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
-use std::{
-    collections::{HashMap, HashSet},
-    convert::TryInto,
-    iter::from_fn,
-};
+use std::{convert::TryInto, iter::from_fn};
 
 pub struct Point2D(i32, i32);
 

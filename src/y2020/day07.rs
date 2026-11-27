@@ -1,6 +1,6 @@
+use ahash::{HashMapExt, HashSetExt};
 use aoc_harness::{aoc, aoc_generator};
-
-use std::collections::HashMap;
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct BagRules {
@@ -180,7 +180,7 @@ pub fn part1(inputs: &BagRules) -> usize {
 #[aoc(day7, part1, reverse)]
 pub fn part1_two(parent_map: &HashMap<String, Vec<String>>) -> usize {
     let mut stack = vec!["shiny gold"];
-    let mut ans = std::collections::HashSet::new();
+    let mut ans = HashSet::new();
 
     while let Some(current) = stack.pop() {
         if let Some(parents) = parent_map.get(current) {

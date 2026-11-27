@@ -1,7 +1,7 @@
 use std::{ops::Range, str::FromStr};
 
-use ahash::AHashMap as HashMap;
 use aoc_harness::{aoc, aoc_generator};
+use rustc_hash::FxHashMap as HashMap;
 
 use crate::common::utils::build_array;
 

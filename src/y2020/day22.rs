@@ -2,7 +2,7 @@ use aoc_harness::{aoc, aoc_generator};
 
 use std::{
     cmp::Ordering,
-    collections::{HashSet, VecDeque, hash_map::DefaultHasher},
+    collections::{HashSet, VecDeque},
     hash::{Hash, Hasher},
 };
 
@@ -18,7 +18,7 @@ fn parse_player(input: &str) -> VecDeque<usize> {
 }
 
 fn get_hash<T: Hash>(deque: &T) -> u64 {
-    let mut hasher = DefaultHasher::new();
+    let mut hasher = rustc_hash::FxHasher::default();
     deque.hash(&mut hasher);
     hasher.finish()
 }

@@ -1,11 +1,11 @@
+use ahash::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 use nom::{
     IResult, Parser, branch::alt, bytes::complete::tag, combinator::all_consuming,
     multi::fold_many1,
 };
-
-use std::collections::{HashMap, HashSet};
 
 //       (-1, 1) (0, 1) (1, 1)
 //   (-1, 0) (0, 0) (1, 0)

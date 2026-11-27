@@ -1,12 +1,11 @@
 use std::collections::VecDeque;
 
-use ahash::HashSet;
 use aoc_harness::{aoc, aoc_generator};
 use itertools::iproduct;
 use nom::{IResult, Parser, bytes::complete::tag, combinator::map};
+use rustc_hash::FxHashSet as HashSet;
 
 use crate::common::nom::nom_i64;
-// use rustc_hash::FxHashSet as HashSet;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy, Hash, PartialOrd, Ord)]
 pub struct Cube {

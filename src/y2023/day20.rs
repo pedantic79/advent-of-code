@@ -1,6 +1,6 @@
 use std::collections::VecDeque;
 
-use ahash::{HashMap, HashMapExt};
+use ahash::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
 use arrayvec::ArrayVec;
 use nom::{
@@ -10,6 +10,7 @@ use nom::{
     multi::separated_list0,
 };
 use num::Integer;
+use rustc_hash::FxHashMap as HashMap;
 type String = smallstr::SmallString<[u8; 2]>;
 
 use crate::common::nom::{fold_separated_list0, process_input};

@@ -1,4 +1,6 @@
+use ahash::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
+use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Group {
@@ -26,8 +28,6 @@ impl Group {
     }
 
     pub fn unique_votes_hs(&self) -> usize {
-        use std::collections::HashSet;
-
         self.people
             .iter()
             .flat_map(|ballot| ballot.bytes())
@@ -36,8 +36,6 @@ impl Group {
     }
 
     pub fn intersected_votes_hm(&self) -> usize {
-        use std::collections::HashMap;
-
         let tally = self.people.iter().flat_map(|ballot| ballot.bytes()).fold(
             HashMap::new(),
             |mut hm, vote| {

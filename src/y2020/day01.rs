@@ -1,9 +1,8 @@
+use ahash::HashSetExt;
 use aoc_harness::{aoc, aoc_generator};
+use rustc_hash::FxHashSet as HashSet;
 
-use std::{
-    cmp::Ordering,
-    collections::{BTreeSet, HashSet},
-};
+use std::{cmp::Ordering, collections::BTreeSet};
 
 const TARGET: i32 = 2020;
 

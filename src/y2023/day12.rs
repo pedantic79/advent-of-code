@@ -1,6 +1,7 @@
-use ahash::{HashMap, HashMapExt};
+use ahash::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
+use rustc_hash::FxHashMap as HashMap;
 
 use crate::common::utils::parse_split;
 

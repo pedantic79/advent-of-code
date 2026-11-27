@@ -1,7 +1,7 @@
-use ahash::HashMap;
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use num::Integer;
+use rustc_hash::FxHashMap as HashMap;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 struct Position {

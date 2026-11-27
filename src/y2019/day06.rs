@@ -1,10 +1,10 @@
-use ahash::HashMap;
 use aoc_harness::{aoc, aoc_generator};
 use petgraph::{
     Graph,
     algo::dijkstra,
     graph::{NodeIndex, UnGraph},
 };
+use rustc_hash::FxHashMap as HashMap;
 
 use crate::common::{parse::parse_split_once, sstr::SStr};
 

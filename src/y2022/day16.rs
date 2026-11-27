@@ -1,6 +1,5 @@
 use std::collections::VecDeque;
 
-use ahash::HashMap;
 use aoc_harness::{aoc, aoc_generator};
 use indexmap::IndexSet;
 use itertools::Itertools;
@@ -10,6 +9,7 @@ use nom::{
     bytes::complete::{tag, take},
     multi::separated_list1,
 };
+use rustc_hash::FxHashMap as HashMap;
 
 use crate::common::nom::{nom_lines, nom_u32, process_input};
 
@@ -107,7 +107,7 @@ fn calculate_distance(
     let lookup = valves
         .iter()
         .map(|v| v.name)
-        .collect::<IndexSet<_, ahash::RandomState>>();
+        .collect::<IndexSet<_, rustc_hash::FxBuildHasher>>();
 
     let adj_map = valves
         .iter()

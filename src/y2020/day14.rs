@@ -1,6 +1,8 @@
+use ahash::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
+use rustc_hash::FxHashMap as HashMap;
 
-use std::{collections::HashMap, iter::FromIterator};
+use std::iter::FromIterator;
 
 #[derive(Debug, PartialEq)]
 pub struct ProgramFragment {

@@ -1,4 +1,3 @@
-use ahash::HashMap;
 use aoc_harness::{aoc, aoc_generator};
 use nom::{
     IResult, Parser,
@@ -7,6 +6,7 @@ use nom::{
     character::complete::{newline, one_of},
     combinator::map,
 };
+use rustc_hash::FxHashMap as HashMap;
 
 use crate::common::nom::{fold_separated_list0, nom_i64, process_input};
 

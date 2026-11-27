@@ -1,6 +1,7 @@
+use ahash::HashSetExt;
 use aoc_harness::{aoc, aoc_generator};
+use rustc_hash::FxHashSet as HashSet;
 
-use std::collections::HashSet;
 use std::convert::TryFrom;
 
 #[derive(Debug, PartialEq, Clone)]

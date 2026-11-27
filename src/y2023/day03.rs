@@ -1,6 +1,6 @@
-use ahash::HashMap;
 use aoc_harness::{aoc, aoc_generator};
 use arrayvec::ArrayVec;
+use rustc_hash::FxHashMap as HashMap;
 
 use crate::common::utils::neighbors_diag;
 

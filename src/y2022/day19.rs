@@ -1,9 +1,9 @@
 use std::collections::VecDeque;
 
-use ahash::HashSet;
 use aoc_harness::{aoc, aoc_generator};
 use nom::{IResult, Parser, bytes::complete::tag, combinator::map};
 use rayon::prelude::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
+use rustc_hash::FxHashSet as HashSet;
 
 use crate::common::nom::{nom_lines, nom_u16, process_input};
 

@@ -1,6 +1,5 @@
 use aoc_harness::{aoc, aoc_generator};
-
-use std::collections::HashMap;
+use rustc_hash::FxHashMap as HashMap;
 
 use arrayvec::ArrayVec;
 use nom::{
