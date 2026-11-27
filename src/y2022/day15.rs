@@ -1,18 +1,20 @@
-use std::iter;
-
-use ahash::HashSet;
 use aoc_harness::{aoc, aoc_generator};
-use itertools::Itertools;
 use nom::{IResult, Parser, bytes::complete::tag, combinator::map};
-use rayon::prelude::{IntoParallelIterator, IntoParallelRefIterator, ParallelIterator};
 
 use crate::common::nom::{nom_i64, nom_lines, process_input};
 
+/// A sensor and its closest beacon, as `(x, y)` points.
 #[derive(Debug, PartialEq, Eq)]
 pub struct SensorReport {
     sensor: (i64, i64),
     beacon: (i64, i64),
     distance: i64,
+}
+
+impl SensorReport {
+    fn covers(&self, p: (i64, i64)) -> bool {
+        manhattan_distance(p, self.sensor) <= self.distance
+    }
 }
 
 fn parse_sensor_report(line: &str) -> IResult<&str, SensorReport> {
@@ -27,10 +29,10 @@ fn parse_sensor_report(line: &str) -> IResult<&str, SensorReport> {
             tag(", y="),
             nom_i64,
         ),
-        |(_, a, _, b, _, c, _, d)| SensorReport {
-            sensor: (b, a),
-            beacon: (d, c),
-            distance: manhattan_distance((b, a), (d, c)),
+        |(_, sx, _, sy, _, bx, _, by)| SensorReport {
+            sensor: (sx, sy),
+            beacon: (bx, by),
+            distance: manhattan_distance((sx, sy), (bx, by)),
         },
     )
     .parse(line)
@@ -47,82 +49,107 @@ fn manhattan_distance(a: (i64, i64), b: (i64, i64)) -> i64 {
 
 #[aoc(day15, part1)]
 pub fn part1(reports: &[SensorReport]) -> usize {
-    let objects = reports
-        .iter()
-        .flat_map(|&SensorReport { sensor, beacon, .. }| [sensor, beacon])
-        .collect::<HashSet<_>>();
-
-    let beacon_min_max = reports
-        .iter()
-        .flat_map(
-            |&SensorReport {
-                 sensor, distance, ..
-             }| [sensor.1 - distance, sensor.1 + distance],
-        )
-        .minmax()
-        .into_option()
-        .unwrap();
-
     let y = if reports.len() == 14 { 10 } else { 2000000 };
 
-    (beacon_min_max.0..=beacon_min_max.1)
-        .into_par_iter()
-        .filter_map(|x| {
-            reports.iter().find(|sensor| {
-                manhattan_distance((y, x), sensor.sensor) <= sensor.distance
-                    && !objects.contains(&(y, x))
-            })
+    count_row_exclusions(reports, y)
+}
+
+/// Counts the positions in row `y` that sensors cover, excluding known beacons.
+fn count_row_exclusions(reports: &[SensorReport], y: i64) -> usize {
+    let mut spans = reports
+        .iter()
+        .filter_map(|r| {
+            let half_width = r.distance - r.sensor.1.abs_diff(y) as i64;
+            (half_width >= 0).then_some((r.sensor.0 - half_width, r.sensor.0 + half_width))
         })
-        .count()
+        .collect::<Vec<_>>();
+    spans.sort_unstable();
+
+    let mut covered = 0;
+    let mut end = i64::MIN;
+    for (lo, hi) in spans {
+        let lo = lo.max(end + 1);
+        if hi >= lo {
+            covered += (hi - lo + 1) as usize;
+            end = hi;
+        }
+    }
+
+    // Each beacon lies inside its own sensor's span, so it was counted once.
+    let mut beacons = reports
+        .iter()
+        .filter(|r| r.beacon.1 == y)
+        .map(|r| r.beacon.0)
+        .collect::<Vec<_>>();
+    beacons.sort_unstable();
+    beacons.dedup();
+
+    covered - beacons.len()
 }
 
 #[aoc(day15, part2)]
 pub fn part2(reports: &[SensorReport]) -> i64 {
-    let poi = reports
-        .iter()
-        .flat_map(|&SensorReport { sensor, beacon, .. }| [sensor, beacon])
-        .collect();
+    let max = if reports.len() == 14 { 20 } else { 4000000 };
 
-    let ans = scan(reports, &poi).expect("not found");
+    let (x, y) = find_gap(reports, max).expect("not found");
 
-    ans.1 * 4000000 + ans.0
+    x * 4000000 + y
 }
 
-fn scan(inputs: &[SensorReport], points_of_interest: &HashSet<(i64, i64)>) -> Option<(i64, i64)> {
-    let max = if inputs.len() == 14 { 20 } else { 4000000 };
+fn uncovered(reports: &[SensorReport], p: (i64, i64), max: i64) -> bool {
+    (0..=max).contains(&p.0) && (0..=max).contains(&p.1) && !reports.iter().any(|r| r.covers(p))
+}
 
-    inputs.par_iter().find_map_any(|o| {
-        let mut point = (o.sensor.0 - o.distance - 1, o.sensor.1);
-
-        [(1, 1), (1, -1), (-1, -1), (-1, 1)]
+/// Finds the one position in `[0, max]²` that no sensor covers.
+///
+/// The gap lies just outside some sensors' ranges, so it usually sits where
+/// an `x - y` diagonal of one sensor's outer border crosses an `x + y`
+/// diagonal of another's. When the gap touches only one diagonal direction,
+/// walking every border finds it.
+fn find_gap(reports: &[SensorReport], max: i64) -> Option<(i64, i64)> {
+    let border_lines = |line: fn((i64, i64)) -> i64| {
+        let mut lines = reports
             .iter()
-            .flat_map(|x| iter::repeat_n(x, o.distance as usize))
-            .find_map(|dir| {
-                point = (point.0 + dir.0, point.1 + dir.1);
-                if out_range(inputs, points_of_interest, point, max) {
-                    Some(point)
-                } else {
-                    None
-                }
+            .flat_map(|r| {
+                let c = line(r.sensor);
+                [c - r.distance - 1, c + r.distance + 1]
             })
-    })
+            .collect::<Vec<_>>();
+        lines.sort_unstable();
+        lines.dedup();
+        lines
+    };
+    let diffs = border_lines(|(x, y)| x - y);
+    let sums = border_lines(|(x, y)| x + y);
+
+    diffs
+        .iter()
+        .flat_map(|&d| sums.iter().map(move |&s| (d, s)))
+        .filter(|(d, s)| (d + s) % 2 == 0)
+        .map(|(d, s)| ((s + d) / 2, (s - d) / 2))
+        .find(|&p| uncovered(reports, p, max))
+        .or_else(|| {
+            reports
+                .iter()
+                .flat_map(border)
+                .find(|&p| uncovered(reports, p, max))
+        })
 }
 
-fn out_range(
-    inputs: &[SensorReport],
-    points_of_interest: &HashSet<(i64, i64)>,
-    p: (i64, i64),
-    max: i64,
-) -> bool {
-    if p.0 > 0 && p.1 > 0 && p.0 <= max && p.1 <= max && !points_of_interest.contains(&p) {
-        inputs.iter().all(
-            |&SensorReport {
-                 sensor, distance, ..
-             }| manhattan_distance(p, sensor) > distance,
-        )
-    } else {
-        false
-    }
+/// The positions at distance `distance + 1` from the sensor.
+fn border(r: &SensorReport) -> impl Iterator<Item = (i64, i64)> {
+    let (sx, sy) = r.sensor;
+    let reach = r.distance + 1;
+
+    (0..reach).flat_map(move |i| {
+        let j = reach - i;
+        [
+            (sx + i, sy + j),
+            (sx + j, sy - i),
+            (sx - i, sy - j),
+            (sx - j, sy + i),
+        ]
+    })
 }
 
 #[cfg(test)]
@@ -145,13 +172,6 @@ Sensor at x=14, y=3: closest beacon is at x=15, y=3
 Sensor at x=20, y=1: closest beacon is at x=15, y=3";
 
     #[test]
-    pub fn input_test() {
-        println!("{:?}", generator(SAMPLE));
-
-        // assert_eq!(generator(SAMPLE), Object());
-    }
-
-    #[test]
     pub fn part1_test() {
         assert_eq!(part1(&generator(SAMPLE)), 26);
     }
@@ -159,6 +179,18 @@ Sensor at x=20, y=1: closest beacon is at x=15, y=3";
     #[test]
     pub fn part2_test() {
         assert_eq!(part2(&generator(SAMPLE)), 56000011);
+    }
+
+    #[test]
+    pub fn gap_on_box_edge_test() {
+        // (0, 2) lies on one sensor's `x - y` border only, so no border
+        // diagonals cross there.
+        let reports = generator(
+            "Sensor at x=2, y=1: closest beacon is at x=2, y=3
+Sensor at x=0, y=-1: closest beacon is at x=0, y=0",
+        );
+
+        assert_eq!(find_gap(&reports, 2), Some((0, 2)));
     }
 
     mod regression {
