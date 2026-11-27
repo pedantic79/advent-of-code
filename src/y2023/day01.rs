@@ -81,7 +81,6 @@ pub fn part2(input: &str) -> u32 {
             )
         })
         .map(|(a, b)| a * 10 + b)
-        .inspect(|x| println!("{x}"))
         .sum()
 }
 
