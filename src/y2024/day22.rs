@@ -1,11 +1,7 @@
-use crate::common::HashMapExt;
-use ahash::AHasher;
 use aoc_harness::{aoc, aoc_generator};
-use dashmap::DashMap;
-use itertools::{Itertools, iterate};
+use itertools::iterate;
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
-use rustc_hash::FxHashMap as HashMap;
-use std::hash::BuildHasherDefault;
+use rayon::slice::ParallelSlice;
 
 use crate::common::parse::parse_lines;
 
@@ -29,36 +25,46 @@ pub fn part1(inputs: &[u64]) -> u64 {
         .sum()
 }
 
+/// Four price changes, each in -9..=9, packed as base-19 digits.
+const PATTERNS: usize = 19 * 19 * 19 * 19;
+
+/// Adds each monkey's first sale price for every pattern to `totals`.
+/// `seen[p]` holds one past the index of the last monkey that sold on `p`.
+fn add_first_sales(monkeys: &[u64], totals: &mut [u32], seen: &mut [u32]) {
+    for (m, &start) in (1..).zip(monkeys) {
+        let mut secret = start;
+        let mut prev = (secret % 10) as usize;
+        let mut pattern = 0;
+        for i in 0..2000 {
+            secret = secret_number(secret);
+            let price = (secret % 10) as usize;
+            pattern = (pattern * 19 + price + 9 - prev) % PATTERNS;
+            prev = price;
+            if i >= 3 && seen[pattern] != m {
+                seen[pattern] = m;
+                totals[pattern] += price as u32;
+            }
+        }
+    }
+}
+
 #[aoc(day22, part2)]
 pub fn part2(inputs: &[u64]) -> u64 {
-    let seqs = inputs.par_iter().map(|n| {
-        iterate(*n, |s| secret_number(*s))
-            .map(|n| n % 10)
-            .take(2001)
-            .collect_vec()
-    });
-
-    let all = DashMap::with_hasher(BuildHasherDefault::<AHasher>::default());
-    seqs.for_each(|seq| {
-        let mut monkey = HashMap::new();
-
-        let diff_windows = seq
-            .iter()
-            .tuple_windows()
-            .map(|(&x, &y)| y as i8 - x as i8)
-            .tuple_windows()
-            .enumerate();
-
-        for (i, pattern @ (_, _, _, _)) in diff_windows {
-            monkey.entry(pattern).or_insert(seq[i + 4]);
-        }
-
-        for (&k, v) in monkey.iter() {
-            *all.entry(k).or_insert(0) += v;
-        }
-    });
-
-    all.iter().map(|x| *x.value()).max().unwrap()
+    let chunk = inputs.len().div_ceil(rayon::current_num_threads()).max(1);
+    inputs
+        .par_chunks(chunk)
+        .map(|monkeys| {
+            let mut totals = vec![0; PATTERNS];
+            add_first_sales(monkeys, &mut totals, &mut vec![0; PATTERNS]);
+            totals
+        })
+        .reduce_with(|mut a, b| {
+            a.iter_mut().zip(b).for_each(|(a, b)| *a += b);
+            a
+        })
+        .and_then(|totals| totals.into_iter().max())
+        .map(u64::from)
+        .unwrap()
 }
 
 #[cfg(test)]
