@@ -1,3 +1,7 @@
+mod hash;
+
+pub use hash::*;
+
 pub trait MinMaxIterator: Iterator {
     fn min_max<'a, T>(self) -> Option<(&'a T, &'a T)>
     where

@@ -1,6 +1,6 @@
 use std::fmt::Debug;
 
-use ahash::HashSetExt;
+use crate::common::HashSetExt;
 use aoc_harness::{aoc, aoc_generator};
 use num::Integer;
 use polyfit_rs::polyfit_rs::polyfit;

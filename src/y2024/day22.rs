@@ -1,4 +1,5 @@
-use ahash::{AHasher, HashMapExt};
+use crate::common::HashMapExt;
+use ahash::AHasher;
 use aoc_harness::{aoc, aoc_generator};
 use dashmap::DashMap;
 use itertools::{Itertools, iterate};

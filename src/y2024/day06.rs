@@ -1,4 +1,4 @@
-use ahash::HashSetExt;
+use crate::common::HashSetExt;
 use aoc_harness::{aoc, aoc_generator};
 use pathfinding::matrix::directions;
 use rayon::iter::{IntoParallelRefIterator, ParallelIterator};

@@ -1,4 +1,4 @@
-use ahash::{HashMapExt, HashSetExt};
+use crate::common::{HashMapExt, HashSetExt};
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use petgraph::graph::{NodeIndex, UnGraph};

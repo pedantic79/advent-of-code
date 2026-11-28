@@ -1,6 +1,6 @@
 use std::iter::successors;
 
-use ahash::{HashMapExt, HashSetExt};
+use crate::common::{HashMapExt, HashSetExt};
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};

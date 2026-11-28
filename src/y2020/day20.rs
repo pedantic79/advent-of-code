@@ -1,4 +1,4 @@
-use ahash::HashMapExt;
+use crate::common::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 

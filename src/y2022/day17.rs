@@ -1,6 +1,6 @@
 use std::{collections::hash_map, fmt::Debug};
 
-use ahash::HashMapExt;
+use crate::common::HashMapExt;
 use aoc_harness::aoc;
 use rustc_hash::FxHashMap as HashMap;
 
