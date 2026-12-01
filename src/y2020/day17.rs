@@ -1,8 +1,9 @@
-use crate::common::HashMapExt;
+use std::{convert::TryInto, iter::from_fn};
+
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
-use std::{convert::TryInto, iter::from_fn};
+use crate::common::HashMapExt;
 
 pub struct Point2D(i32, i32);
 

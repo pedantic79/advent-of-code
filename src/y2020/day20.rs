@@ -1,10 +1,11 @@
-use crate::common::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
+use num::integer::Roots;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
-use num::integer::Roots;
-
-use crate::common::matrix::{flip, rotate_bottom, rotate_left, rotate_right};
+use crate::common::{
+    HashMapExt,
+    matrix::{flip, rotate_bottom, rotate_left, rotate_right},
+};
 
 const SEA_MONSTER_MATRIX: [&[u8]; 3] = [
     b"                  # ",

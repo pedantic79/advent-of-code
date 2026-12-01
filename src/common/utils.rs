@@ -1,7 +1,8 @@
-use super::extensions::AddIsize;
-use arrayvec::ArrayVec;
 use std::{fmt::Debug, ops::Mul};
 
+use arrayvec::ArrayVec;
+
+use super::extensions::AddIsize;
 pub use super::parse::*;
 
 pub mod rev;

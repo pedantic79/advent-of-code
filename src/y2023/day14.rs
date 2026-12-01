@@ -1,6 +1,7 @@
-use crate::common::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::FxHashMap as HashMap;
+
+use crate::common::HashMapExt;
 
 const TARGET: usize = 1_000_000_000;
 

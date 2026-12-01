@@ -1,6 +1,6 @@
-use aoc_harness::{aoc, aoc_generator};
-
 use std::collections::BTreeMap;
+
+use aoc_harness::{aoc, aoc_generator};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Passport(BTreeMap<String, String>);

@@ -56,7 +56,7 @@ add-day day="" year=default_year: _ensure-submodule-branches
     fi
 
     gsed -Ei "s/^([[:blank:]]*)mod $module;/\1pub mod $module;/" "$year_module"
-    cargo fmt
+    cargo fmt -- --config group_imports=StdExternalCrate,imports_granularity=Crate
     echo "Added $dir/$module.rs"
 
     # Puzzles unlock at midnight EST (05:00 UTC); until then the title is unknown.

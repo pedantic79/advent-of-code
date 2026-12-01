@@ -1,8 +1,9 @@
 use std::cmp::Reverse;
 
-use crate::common::utils::neighbors;
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
+
+use crate::common::utils::neighbors;
 
 #[aoc_generator(day9)]
 pub fn generator(input: &str) -> Vec<Vec<u8>> {

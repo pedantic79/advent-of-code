@@ -1,5 +1,6 @@
-use crate::common::{pathfinding::bfs_count_bitset, utils::neighbors};
 use aoc_harness::{aoc, aoc_generator};
+
+use crate::common::{pathfinding::bfs_count_bitset, utils::neighbors};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct HeightMap {

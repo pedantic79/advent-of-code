@@ -1,8 +1,9 @@
-use crate::common::HashMapExt;
+use std::iter::FromIterator;
+
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::FxHashMap as HashMap;
 
-use std::iter::FromIterator;
+use crate::common::HashMapExt;
 
 #[derive(Debug, PartialEq)]
 pub struct ProgramFragment {

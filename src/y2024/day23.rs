@@ -1,10 +1,9 @@
-use crate::common::{HashMapExt, HashSetExt};
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use petgraph::graph::{NodeIndex, UnGraph};
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 
-use crate::common::{parse::parse_split_once, sstr::SStr};
+use crate::common::{HashMapExt, HashSetExt, parse::parse_split_once, sstr::SStr};
 
 #[aoc_generator(day23)]
 pub fn generator(input: &str) -> UnGraph<SStr<2>, ()> {

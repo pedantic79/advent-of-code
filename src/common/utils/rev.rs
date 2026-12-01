@@ -72,10 +72,14 @@ impl<T: std::fmt::Display> std::fmt::Display for Rev<T> {
 #[cfg(feature = "common_test")]
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use std::{
+        collections::hash_map::DefaultHasher,
+        hash::{Hash, Hasher},
+    };
+
     use num::Zero;
-    use std::collections::hash_map::DefaultHasher;
-    use std::hash::{Hash, Hasher};
+
+    use super::*;
 
     #[test]
     fn test_rev_ordering() {

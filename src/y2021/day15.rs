@@ -1,6 +1,7 @@
-use crate::common::utils::neighbors;
 use aoc_harness::{aoc, aoc_generator};
 use pathfinding::prelude::dijkstra;
+
+use crate::common::utils::neighbors;
 
 #[aoc_generator(day15)]
 pub fn generator(input: &str) -> Vec<Vec<usize>> {

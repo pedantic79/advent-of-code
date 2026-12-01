@@ -1,11 +1,10 @@
-use aoc_harness::{aoc, aoc_generator};
-
 use std::{
     cmp::Ordering,
     collections::{HashSet, VecDeque},
     hash::{Hash, Hasher},
 };
 
+use aoc_harness::{aoc, aoc_generator};
 use nohash_hasher::BuildNoHashHasher;
 
 #[derive(Debug, PartialEq, Eq)]

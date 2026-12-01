@@ -1,6 +1,7 @@
-use crate::common::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
+
+use crate::common::HashMapExt;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Food {

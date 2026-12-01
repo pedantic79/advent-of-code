@@ -1,6 +1,7 @@
+use std::collections::VecDeque;
+
 use aoc_harness::{aoc, aoc_generator};
 use arrayvec::ArrayVec;
-use std::collections::VecDeque;
 
 use super::intcode::{IntCode, MachineState};
 

@@ -1,10 +1,11 @@
 use std::fmt::Debug;
 
-use crate::common::HashSetExt;
 use aoc_harness::{aoc, aoc_generator};
 use num::Integer;
 use polyfit_rs::polyfit_rs::polyfit;
 use rustc_hash::FxHashSet as HashSet;
+
+use crate::common::HashSetExt;
 
 #[repr(u8)]
 #[derive(PartialEq, Eq, Clone)]

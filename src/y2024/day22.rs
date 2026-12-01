@@ -1,7 +1,9 @@
 use aoc_harness::{aoc, aoc_generator};
 use itertools::iterate;
-use rayon::iter::{IntoParallelRefIterator, ParallelIterator};
-use rayon::slice::ParallelSlice;
+use rayon::{
+    iter::{IntoParallelRefIterator, ParallelIterator},
+    slice::ParallelSlice,
+};
 
 use crate::common::parse::parse_lines;
 

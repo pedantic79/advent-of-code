@@ -1,6 +1,7 @@
-use crate::common::utils::parse_pair;
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
+
+use crate::common::utils::parse_pair;
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Line {

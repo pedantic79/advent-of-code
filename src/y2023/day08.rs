@@ -1,4 +1,3 @@
-use crate::common::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
 use nom::{
     IResult, Parser,
@@ -12,7 +11,7 @@ use rayon::iter::{ParallelBridge, ParallelIterator};
 use rustc_hash::FxHashMap as HashMap;
 use smallstr::SmallString;
 
-use crate::common::nom::fold_separated_list0;
+use crate::common::{HashMapExt, nom::fold_separated_list0};
 
 type String = SmallString<[u8; 3]>;
 

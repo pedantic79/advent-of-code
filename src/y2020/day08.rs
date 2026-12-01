@@ -1,8 +1,9 @@
-use crate::common::HashSetExt;
+use std::convert::TryFrom;
+
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::FxHashSet as HashSet;
 
-use std::convert::TryFrom;
+use crate::common::HashSetExt;
 
 #[derive(Debug, PartialEq, Clone)]
 pub struct SimpleComputer {

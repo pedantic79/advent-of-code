@@ -1,7 +1,8 @@
+use std::collections::VecDeque;
+
 use aoc_harness::{aoc, aoc_generator};
 
 use super::intcode::{IntCode, MachineState};
-use std::collections::VecDeque;
 
 #[derive(Clone)]
 pub struct GridMap {

@@ -1,6 +1,6 @@
-use aoc_harness::{aoc, aoc_generator};
-
 use std::collections::BTreeSet;
+
+use aoc_harness::{aoc, aoc_generator};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct TicketRules {

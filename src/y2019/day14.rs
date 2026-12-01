@@ -1,5 +1,5 @@
-use crate::common::nom::nom_usize;
-use crate::common::sstr::SStr;
+use std::collections::VecDeque;
+
 use aoc_harness::{aoc, aoc_generator};
 use nom::{
     IResult, Parser,
@@ -8,7 +8,8 @@ use nom::{
     multi::separated_list1,
     sequence::separated_pair,
 };
-use std::collections::VecDeque;
+
+use crate::common::{nom::nom_usize, sstr::SStr};
 
 #[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct ReactionIndexed {

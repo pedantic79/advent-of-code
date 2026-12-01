@@ -1,5 +1,6 @@
-use super::intcode::{IntCode, MachineState};
 use aoc_harness::{aoc, aoc_generator};
+
+use super::intcode::{IntCode, MachineState};
 
 const ASCII_LINE_LIMIT: usize = 20;
 

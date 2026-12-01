@@ -1,8 +1,9 @@
 use std::{convert::Infallible, str::FromStr};
 
-use crate::common::utils::parse_range;
 use aoc_harness::{aoc, aoc_generator};
 use rayon::iter::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
+
+use crate::common::utils::parse_range;
 
 #[derive(Debug, PartialEq, Eq, Clone, Copy)]
 pub struct Cuboid {

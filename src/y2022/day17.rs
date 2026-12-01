@@ -1,8 +1,9 @@
 use std::{collections::hash_map, fmt::Debug};
 
-use crate::common::HashMapExt;
 use aoc_harness::aoc;
 use rustc_hash::FxHashMap as HashMap;
+
+use crate::common::HashMapExt;
 
 struct Chamber(Vec<u8>);
 

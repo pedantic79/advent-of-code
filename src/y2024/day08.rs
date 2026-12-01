@@ -1,9 +1,10 @@
 use std::iter::successors;
 
-use crate::common::{HashMapExt, HashSetExt};
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
+
+use crate::common::{HashMapExt, HashSetExt};
 
 type Point = (usize, usize);
 

@@ -108,8 +108,9 @@ impl TryToSStr for str {
 #[cfg(feature = "common_test")]
 #[cfg(test)]
 mod tests {
-    use super::*;
     use std::str::FromStr;
+
+    use super::*;
 
     #[test]
     #[should_panic(expected = "SStr bytes must be valid UTF-8")]

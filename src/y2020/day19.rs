@@ -1,6 +1,4 @@
 use aoc_harness::{aoc, aoc_generator};
-use rustc_hash::FxHashMap as HashMap;
-
 use arrayvec::ArrayVec;
 use nom::{
     IResult, Parser,
@@ -10,6 +8,7 @@ use nom::{
     combinator::map,
     sequence::delimited,
 };
+use rustc_hash::FxHashMap as HashMap;
 
 use crate::common::nom::{fold_separated_list0, nom_usize};
 

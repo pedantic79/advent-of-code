@@ -1,5 +1,7 @@
-use std::collections::{HashMap, HashSet};
-use std::hash::BuildHasher;
+use std::{
+    collections::{HashMap, HashSet},
+    hash::BuildHasher,
+};
 
 /// `new`/`with_capacity` for a `HashMap` with any default-constructible
 /// hasher (Fx, nohash, ...), which std only provides for `RandomState`.

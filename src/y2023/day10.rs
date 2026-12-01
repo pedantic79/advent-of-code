@@ -1,7 +1,8 @@
-use crate::common::HashSetExt;
 use aoc_harness::{aoc, aoc_generator};
 use rayon::iter::{IndexedParallelIterator, IntoParallelRefIterator, ParallelIterator};
 use rustc_hash::FxHashSet as HashSet;
+
+use crate::common::HashSetExt;
 
 #[derive(Debug)]
 enum Dir {

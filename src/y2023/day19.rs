@@ -1,6 +1,5 @@
 use std::ops::Range;
 
-use crate::common::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
 use arrayvec::ArrayVec;
 use nom::{
@@ -12,7 +11,10 @@ use nom::{
 };
 use rustc_hash::FxHashMap as HashMap;
 
-use crate::common::nom::{fold_separated_list0, nom_lines, nom_usize, process_input};
+use crate::common::{
+    HashMapExt,
+    nom::{fold_separated_list0, nom_lines, nom_usize, process_input},
+};
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct Part([usize; 4]);

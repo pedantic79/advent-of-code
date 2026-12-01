@@ -1,9 +1,9 @@
-use aoc_harness::{aoc, aoc_generator};
-
 use std::{
     convert::{TryFrom, TryInto},
     fmt::{Debug, Write},
 };
+
+use aoc_harness::{aoc, aoc_generator};
 
 #[aoc_generator(day23)]
 pub fn generator(input: &str) -> Vec<u32> {

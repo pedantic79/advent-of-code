@@ -1,10 +1,12 @@
+use std::{convert::Infallible, str::FromStr};
+
+use aoc_harness::{aoc, aoc_generator};
+use nom::{bytes::complete::tag, combinator::map};
+
 use crate::common::{
     GetMutTwice,
     nom::{nom_lines, nom_usize, process_input},
 };
-use aoc_harness::{aoc, aoc_generator};
-use nom::{bytes::complete::tag, combinator::map};
-use std::{convert::Infallible, str::FromStr};
 
 #[derive(Debug, PartialEq, Eq, Clone)]
 pub struct Crates {

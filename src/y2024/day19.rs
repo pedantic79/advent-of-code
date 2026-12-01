@@ -1,6 +1,7 @@
-use crate::common::HashSetExt;
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
+
+use crate::common::HashSetExt;
 
 #[derive(Debug)]
 pub struct Input {

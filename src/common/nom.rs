@@ -213,8 +213,9 @@ where
 #[cfg(feature = "common_test")]
 #[cfg(test)]
 mod tests {
-    use super::*;
     use nom::character::complete::char;
+
+    use super::*;
 
     #[test]
     fn test_nom_integers() {

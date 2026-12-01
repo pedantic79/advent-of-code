@@ -1,8 +1,9 @@
 use std::str::FromStr;
 
-use crate::common::utils::build_array;
 use aoc_harness::{aoc, aoc_generator};
 use rustc_hash::FxHashMap as HashMap;
+
+use crate::common::utils::build_array;
 
 #[derive(Debug, PartialEq, Eq, Hash, Clone, Copy, Default)]
 pub struct Player {

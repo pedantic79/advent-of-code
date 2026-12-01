@@ -1,7 +1,8 @@
+use std::cmp::Ordering::{Equal, Greater, Less};
+
 use aoc_harness::{aoc, aoc_generator};
 
 use crate::common::MinMaxIterator;
-use std::cmp::Ordering::{Equal, Greater, Less};
 
 #[aoc_generator(day9)]
 pub fn generator(input: &str) -> Option<Vec<usize>> {

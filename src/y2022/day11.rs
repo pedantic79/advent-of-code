@@ -1,7 +1,3 @@
-use crate::common::{
-    heap_retain,
-    nom::{nom_lines, nom_u8, nom_u64, nom_usize, process_input},
-};
 use aoc_harness::{aoc, aoc_generator};
 use nom::{
     IResult, Parser,
@@ -10,6 +6,11 @@ use nom::{
     combinator::{map, opt},
     multi::separated_list0,
     sequence::preceded,
+};
+
+use crate::common::{
+    heap_retain,
+    nom::{nom_lines, nom_u8, nom_u64, nom_usize, process_input},
 };
 
 #[derive(Debug, PartialEq, Eq, Clone)]

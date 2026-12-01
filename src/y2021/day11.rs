@@ -1,5 +1,6 @@
-use crate::common::utils::{build_array, neighbors_diag};
 use aoc_harness::{aoc, aoc_generator};
+
+use crate::common::utils::{build_array, neighbors_diag};
 
 const SIZE: usize = 10;
 

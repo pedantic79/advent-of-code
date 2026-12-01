@@ -1,9 +1,8 @@
-use crate::common::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use rustc_hash::FxHashMap as HashMap;
 
-use crate::common::sstr::SStr;
+use crate::common::{HashMapExt, sstr::SStr};
 
 trait Extension {
     fn make_wire(start: u8, number: u8) -> Self;

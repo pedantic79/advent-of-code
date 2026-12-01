@@ -1,7 +1,8 @@
-use crate::common::HashMapExt;
 use aoc_harness::{aoc, aoc_generator};
 use itertools::Itertools;
 use rustc_hash::FxHashMap as HashMap;
+
+use crate::common::HashMapExt;
 
 const ALL: [(i32, i32); 8] = [
     (-1, -1),
