@@ -264,15 +264,15 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 Requires Rust 1.94 or newer. Run `cargo test --locked --all-features` to test the
 solutions and shared utilities.
 
-Install the runner with `cargo install aoc-harness-cli --version 0.6.2 --locked`.
+Install the runner with `cargo install aoc-harness-cli --version 0.7.1 --locked`.
 Run these commands from this directory.
 
 ```sh
-cargo aoc-harness run --all-days
+cargo aoc-harness run --day all
 cargo aoc-harness run --day 1 --part 2
-cargo aoc-harness run --year 2026 --all-days --all-solutions --format json
+cargo aoc-harness run --year 2026 --day all --solution all --format json
 cargo aoc-harness bench --day 1 --family generator,solver --smoke
-cargo aoc-harness bench --all-days --family full-run --sample-size 10
+cargo aoc-harness bench --day all --family full-run --sample-size 10
 cargo aoc-harness bench --day 1 --save-baseline before
 cargo aoc-harness bench --day 1 --baseline before
 cargo aoc-harness profile --day 1 --part 2
@@ -281,7 +281,7 @@ cargo aoc-harness list
 
 Commands use `default_year` from `aoc_lib!` in `src/lib.rs` unless `--year`
 selects another registered year. Without a day selection, the harness runs the
-latest registered day. `--all-solutions` checks that variants of each part
+latest registered day. `--solution all` checks that variants of each part
 agree. A benchmark smoke run executes each selected workload once. To compare
 solver timings, save a baseline before an edit and compare against it
 afterward. Use `--family full-run` to time all selected days together or

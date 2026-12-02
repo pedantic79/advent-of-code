@@ -109,9 +109,9 @@ dependencies = [
 
 [[package]]
 name = "aoc-harness"
-version = "0.6.0"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "402d4daa9861c4b76e3b62ca91c35d166c95e47bb7eda4127306b7aa199f54f1"
+checksum = "18d69c61c255cf371ca51a92efccff6aa47e419f1f8bae8cc73ded5c16ebe375"
 dependencies = [
  "aoc-harness-macros",
  "clap",
@@ -124,9 +124,9 @@ dependencies = [
 
 [[package]]
 name = "aoc-harness-macros"
-version = "0.3.3"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "faa24c390bb9bd5e6c58e0d95c57db9db16c1c2ceb1f99ed5e176613175334df"
+checksum = "af4300bfebc300a7293fde927e679b644cd23a2a728252ca30fa450d82957d2f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -145,9 +145,9 @@ dependencies = [
 
 [[package]]
 name = "arrayvec"
-version = "0.7.8"
+version = "0.7.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 
 [[package]]
 name = "autocfg"
@@ -683,15 +683,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "integer-sqrt"
-version = "0.1.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "276ec31bcb4a9ee45f58bec6f9ec700ae4cf4f4f8f2fa7e06cb406bd5ffdd770"
-dependencies = [
- "num-traits",
-]
-
-[[package]]
 name = "is-terminal"
 version = "0.4.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -996,13 +987,12 @@ checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
 
 [[package]]
 name = "pathfinding"
-version = "4.16.0"
+version = "4.17.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dbb041402cdb260d46c836e67bd1193d2258cac438d2638db97ada0ef712d6c7"
+checksum = "1cf9910d63319d549898eb88a592472cb263891b9a23f448b72381914d502159"
 dependencies = [
  "deprecate-until",
  "indexmap",
- "integer-sqrt",
  "num-traits",
  "rustc-hash",
  "thiserror",
