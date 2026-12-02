@@ -1,4 +1,5 @@
 use aoc_harness::{aoc, aoc_generator};
+use itertools::Itertools;
 use rustc_hash::FxHashMap as HashMap;
 
 use crate::common::{
@@ -7,8 +8,8 @@ use crate::common::{
 };
 
 #[aoc_generator(day1)]
-pub fn generator(input: &[u8]) -> Vec<u64> {
-    process_input(nom_lines(nom_u64))(input)
+pub fn generator(input: &[u8]) -> Vec<(u64, u32)> {
+    frequencies(&process_input(nom_lines(nom_u64))(input))
 }
 
 fn frequencies(ids: &[u64]) -> Vec<(u64, u32)> {
@@ -36,22 +37,22 @@ fn frequencies(ids: &[u64]) -> Vec<(u64, u32)> {
         .collect()
 }
 
-fn product_of_first_three<K: Ord>(ids: &[u64], key: impl Fn(u32) -> K) -> u64 {
-    let mut freqs = frequencies(ids);
-    if freqs.len() > 3 {
-        freqs.select_nth_unstable_by_key(2, |&(_, count)| key(count));
-    }
-    freqs.iter().take(3).map(|&(id, _)| id).product()
+fn product_of_first_three<K: Ord>(freqs: &[(u64, u32)], key: impl Fn(u32) -> K) -> u64 {
+    freqs
+        .iter()
+        .k_smallest_by_key(3, |&&(_, count)| key(count))
+        .map(|&(id, _)| id)
+        .product()
 }
 
 #[aoc(day1, part1)]
-pub fn part1(ids: &[u64]) -> u64 {
-    product_of_first_three(ids, std::cmp::Reverse)
+pub fn part1(freqs: &[(u64, u32)]) -> u64 {
+    product_of_first_three(freqs, std::cmp::Reverse)
 }
 
 #[aoc(day1, part2)]
-pub fn part2(ids: &[u64]) -> u64 {
-    product_of_first_three(ids, |count| count)
+pub fn part2(freqs: &[(u64, u32)]) -> u64 {
+    product_of_first_three(freqs, |count| count)
 }
 
 #[cfg(test)]
@@ -100,8 +101,10 @@ mod tests {
             70_000, 70_000, 70_000, 5, 9, 9, 2, 1_000_000, 1_000_000, 1_000_000, 1_000_000,
         ];
 
-        assert_eq!(part1(&ids), 1_000_000 * 70_000 * 9);
-        assert_eq!(part2(&ids), 2 * 5 * 9);
+        let freqs = frequencies(&ids);
+
+        assert_eq!(part1(&freqs), 1_000_000 * 70_000 * 9);
+        assert_eq!(part2(&freqs), 2 * 5 * 9);
     }
 
     mod regression {
