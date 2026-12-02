@@ -64,22 +64,21 @@ fn draw(screen: &mut [[u8; 40]; 6], cycle: i64, x: i64) {
     }
 }
 
-#[aoc(day10, part2)]
-pub fn part2(inputs: &[Instructions]) -> String {
+fn render(inputs: &[Instructions]) -> String {
     let mut screen = [[b'.'; 40]; 6];
 
     solve(inputs, |cycle, x| draw(&mut screen, cycle, x));
 
-    unsafe {
-        String::from_utf8_unchecked(screen.into_iter().fold(
-            Vec::with_capacity(41 * 6),
-            |mut acc, line| {
-                acc.push(b'\n');
-                acc.extend(line);
-                acc
-            },
-        ))
-    }
+    screen
+        .iter()
+        .map(|row| str::from_utf8(row).unwrap())
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+#[aoc(day10, part2)]
+pub fn part2(inputs: &[Instructions]) -> String {
+    advent_of_code_ocr::parse_string_to_letters(&render(inputs))
 }
 
 #[cfg(test)]
@@ -102,30 +101,21 @@ mod tests {
 
     #[test]
     pub fn part2_test() {
-        const ANS: &str = r#"
+        const ANS: &str = "\
 ##..##..##..##..##..##..##..##..##..##..
 ###...###...###...###...###...###...###.
 ####....####....####....####....####....
 #####.....#####.....#####.....#####.....
 ######......######......######......####
-#######.......#######.......#######....."#;
+#######.......#######.......#######.....";
 
-        assert_eq!(part2(&generator(SAMPLE.trim_end_matches('\n'))), ANS);
+        assert_eq!(render(&generator(SAMPLE.trim_end_matches('\n'))), ANS);
     }
 
     mod regression {
         use super::*;
 
-        const ANSWERS: (i64, &str) = (
-            13680,
-            r#"
-###..####..##..###..#..#.###..####.###..
-#..#....#.#..#.#..#.#.#..#..#.#....#..#.
-#..#...#..#....#..#.##...#..#.###..###..
-###...#...#.##.###..#.#..###..#....#..#.
-#....#....#..#.#....#.#..#....#....#..#.
-#....####..###.#....#..#.#....####.###.."#,
-        );
+        const ANSWERS: (i64, &str) = (13680, "PZGPKPEB");
 
         #[test]
         pub fn test() {
