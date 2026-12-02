@@ -1,4 +1,5 @@
 use aoc_harness::{aoc, aoc_generator};
+use itertools::Itertools;
 use nom::{
     IResult, Parser,
     branch::alt,
@@ -8,10 +9,7 @@ use nom::{
     sequence::preceded,
 };
 
-use crate::common::{
-    heap_retain,
-    nom::{nom_lines, nom_u8, nom_u64, nom_usize, process_input},
-};
+use crate::common::nom::{nom_lines, nom_u8, nom_u64, nom_usize, process_input};
 
 #[derive(Debug, PartialEq, Eq, Clone)]
 pub struct Monkey {
@@ -109,10 +107,7 @@ fn solve<const ITERATIONS: usize>(
         }
     }
 
-    let [a, b] = inspects
-        .into_iter()
-        .fold([0; 2], heap_retain::accumulate_max_n);
-    a * b
+    inspects.into_iter().k_largest(2).product()
 }
 
 #[aoc(day11, part1)]

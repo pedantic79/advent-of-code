@@ -1,7 +1,6 @@
 pub mod combinatorics;
 mod extensions;
 pub mod graph;
-pub mod heap_retain;
 pub mod matrix;
 pub mod modular;
 pub mod nom;

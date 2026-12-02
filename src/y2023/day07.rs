@@ -7,10 +7,7 @@ use nom::{
     combinator::map,
 };
 
-use crate::common::{
-    heap_retain,
-    nom::{nom_lines, nom_usize, process_input},
-};
+use crate::common::nom::{nom_lines, nom_usize, process_input};
 
 type HandValue = Reverse<u8>;
 
@@ -55,13 +52,15 @@ impl Hand {
             }
         }
 
+        // Track the two largest counts: part 2 adds the jokers to the largest
+        // non-joker count, while part 1 ranks the jokers as an ordinary card.
+        let top2 =
+            |(max, sec): (usize, usize), n| if n > max { (n, max) } else { (max, sec.max(n)) };
         let jokers = counts[1];
-        let [max, sec] = counts[2..]
-            .iter()
-            .fold([0, 0], |acc, &n| heap_retain::accumulate_max_n(acc, n));
+        let (max, sec) = counts[2..].iter().fold((0, 0), |acc, &n| top2(acc, n));
 
         let part2 = helper(max + jokers, sec);
-        let [max, sec] = heap_retain::accumulate_max_n([max, sec], jokers);
+        let (max, sec) = top2((max, sec), jokers);
         let part1 = helper(max, sec);
 
         (part1, part2)

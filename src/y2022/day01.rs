@@ -1,4 +1,5 @@
 use aoc_harness::{aoc, aoc_generator};
+use itertools::Itertools;
 use nom::{bytes::complete::tag, multi::separated_list1};
 
 use crate::common::nom::{fold_separated_list0, nom_u32, process_input};
@@ -11,24 +12,14 @@ pub fn generator(input: &str) -> Vec<u32> {
     ))(input)
 }
 
-#[aoc(day01, part1, heap)]
+#[aoc(day01, part1)]
 pub fn part1(inputs: &[u32]) -> u32 {
-    solve::<1>(inputs)
+    inputs.iter().copied().max().unwrap_or(0)
 }
 
-#[aoc(day01, part2, heap)]
+#[aoc(day01, part2)]
 pub fn part2(inputs: &[u32]) -> u32 {
-    solve::<3>(inputs)
-}
-
-#[inline]
-fn solve<const N: usize>(inputs: &[u32]) -> u32 {
-    inputs
-        .iter()
-        .copied()
-        .fold([0; N], crate::common::heap_retain::accumulate_max_n)
-        .into_iter()
-        .sum()
+    inputs.iter().copied().k_largest_relaxed(3).sum()
 }
 
 #[cfg(test)]
