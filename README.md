@@ -23,6 +23,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 | Day | Puzzle | Solution |
 | --- | --- | --- |
 | 1 | [Dusty Shed](https://adventofcode.com/2026/day/1) | [day01.rs](src/y2026/day01.rs) |
+| 2 | [Fulminating Farmland](https://adventofcode.com/2026/day/2) | [day02.rs](src/y2026/day02.rs) |
 <!-- aoc:2026:insert-before -->
 
 </details>
