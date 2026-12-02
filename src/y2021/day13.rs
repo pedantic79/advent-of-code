@@ -72,8 +72,7 @@ pub fn part1(Object { dots, ins }: &Object) -> usize {
     dots.len()
 }
 
-#[aoc(day13, part2)]
-pub fn part2(Object { dots, ins }: &Object) -> String {
+fn render(Object { dots, ins }: &Object) -> String {
     let mut dots = dots.clone();
     let mut temp = HashSet::default();
 
@@ -81,26 +80,21 @@ pub fn part2(Object { dots, ins }: &Object) -> String {
         fold(&mut dots, &mut temp, *a, *b);
     }
 
-    let (y_min, y_max) = dots.iter().map(|(_, y)| *y).minmax().into_option().unwrap();
-    let (x_min, x_max) = dots.iter().map(|(x, _)| *x).minmax().into_option().unwrap();
+    let y_max = dots.iter().map(|(_, y)| *y).max().unwrap();
+    let x_max = dots.iter().map(|(x, _)| *x).max().unwrap();
 
-    let mut res = String::new();
-    res.push('\n');
+    (0..=y_max)
+        .map(|y| {
+            (0..=x_max)
+                .map(|x| if dots.contains(&(x, y)) { '#' } else { '.' })
+                .collect::<String>()
+        })
+        .join("\n")
+}
 
-    for y in y_min..=y_max {
-        let mut s = String::with_capacity(x_max - x_min + 1);
-        for x in x_min..=x_max {
-            if dots.contains(&(x, y)) {
-                s.push('#');
-            } else {
-                s.push(' ');
-            }
-        }
-        res.push_str(&s);
-        res.push('\n');
-    }
-
-    res
+#[aoc(day13, part2)]
+pub fn part2(input: &Object) -> String {
+    advent_of_code_ocr::parse_string_to_letters(&render(input))
 }
 
 #[cfg(test)]
@@ -141,24 +135,18 @@ fold along x=5";
         assert_eq!(part1(&generator(SAMPLE)), 17);
     }
 
-    // #[test]
-    // pub fn test2() {
-    //     assert_eq!(part2(&generator(SAMPLE)), 336);
-    // }
+    #[test]
+    pub fn test2() {
+        assert_eq!(
+            render(&generator(SAMPLE)),
+            "#####\n#...#\n#...#\n#...#\n#####"
+        );
+    }
 
     mod regression {
         use super::*;
 
-        const ANSWERS: (usize, &str) = (
-            669,
-            "
-#  # #### #### ####  ##  #  #  ##    ##
-#  # #    #       # #  # #  # #  #    #
-#  # ###  ###    #  #    #  # #       #
-#  # #    #     #   #    #  # #       #
-#  # #    #    #    #  # #  # #  # #  #
- ##  #### #    ####  ##   ##   ##   ## \n",
-        );
+        const ANSWERS: (usize, &str) = (669, "UEFZCUCJ");
 
         #[test]
         pub fn test() {
