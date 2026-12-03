@@ -1,3 +1,4 @@
 //! Advent of Code 2026: <https://adventofcode.com/2026>
 pub mod day01;
 pub mod day02;
+pub mod day03;
