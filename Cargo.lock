@@ -109,13 +109,14 @@ dependencies = [
 
 [[package]]
 name = "aoc-harness"
-version = "0.7.0"
+version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "18d69c61c255cf371ca51a92efccff6aa47e419f1f8bae8cc73ded5c16ebe375"
+checksum = "e879028e6737955bbdebb82d1a2c25452cd415377838679174c2e5aa480c6efc"
 dependencies = [
  "aoc-harness-macros",
  "clap",
  "criterion",
+ "libc",
  "regex",
  "serde_json",
  "tempfile",
