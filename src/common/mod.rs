@@ -1,6 +1,7 @@
 pub mod combinatorics;
 mod extensions;
 pub mod graph;
+pub mod grid;
 pub mod matrix;
 pub mod modular;
 pub mod nom;
