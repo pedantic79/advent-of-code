@@ -1,25 +1,23 @@
 use aoc_harness::{aoc, aoc_generator};
 
+use crate::common::grid::Grid;
+
+const TREE: u8 = b'#';
+
 #[aoc_generator(day3)]
-pub fn generator(input: &[u8]) -> Vec<Vec<bool>> {
-    input
-        .split(|&b| b == b'\n')
-        .map(|line| line.iter().map(|&b| b == b'#').collect())
-        .collect()
+pub fn generator(input: &[u8]) -> Grid<&[u8]> {
+    Grid::from_bytes(input)
 }
 
 #[aoc(day3, part1)]
-pub fn part1(grid: &[Vec<bool>]) -> usize {
+pub fn part1(grid: &Grid<&[u8]>) -> usize {
     let mut count = 0;
-    for (r, row) in grid.iter().enumerate() {
-        let trees: Vec<usize> = (0..row.len()).filter(|&c| row[c]).collect();
+    for (r, row) in grid.rows().enumerate() {
+        let trees: Vec<usize> = (0..row.len()).filter(|&c| row[c] == TREE).collect();
         for (i, &c1) in trees.iter().enumerate() {
             for &c2 in &trees[i + 1..] {
-                let d = c2 - c1;
-                if let Some(other) = grid.get(r + d)
-                    && other.get(c1) == Some(&true)
-                    && other.get(c2) == Some(&true)
-                {
+                let r2 = r + (c2 - c1);
+                if grid.get(r2, c1) == Some(&TREE) && grid.get(r2, c2) == Some(&TREE) {
                     count += 1;
                 }
             }
@@ -29,25 +27,11 @@ pub fn part1(grid: &[Vec<bool>]) -> usize {
 }
 
 #[aoc(day3, part2)]
-pub fn part2(grid: &[Vec<bool>]) -> usize {
-    let is_tree = |r: isize, c: isize| {
-        r >= 0
-            && c >= 0
-            && grid
-                .get(r as usize)
-                .and_then(|row| row.get(c as usize))
-                .copied()
-                .unwrap_or(false)
-    };
+pub fn part2(grid: &Grid<&[u8]>) -> usize {
+    let is_tree = |r: isize, c: isize| grid.get_signed(r, c) == Some(&TREE);
     let trees: Vec<(isize, isize)> = grid
-        .iter()
-        .enumerate()
-        .flat_map(|(r, row)| {
-            row.iter()
-                .enumerate()
-                .filter(|&(_, &tree)| tree)
-                .map(move |(c, _)| (r as isize, c as isize))
-        })
+        .positions(|&b| b == TREE)
+        .map(|(r, c)| (r as isize, c as isize))
         .collect();
 
     // Each directed edge p -> q, turned a quarter, gives the other two corners.
