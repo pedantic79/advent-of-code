@@ -27,6 +27,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 | 3 | [Foggy Forest](https://adventofcode.com/2026/day/3) | [day03.rs](src/y2026/day03.rs) |
 | 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [day04.rs](src/y2026/day04.rs) |
 | 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [day05.rs](src/y2026/day05.rs) |
+| 6 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [day06.rs](src/y2026/day06.rs) |
 <!-- aoc:2026:insert-before -->
 
 </details>
