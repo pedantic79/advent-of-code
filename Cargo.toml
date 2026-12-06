@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.94"
 
 [dependencies]
-aoc-harness = "0.7.2"
+aoc-harness = "0.7.3"
 nom = "8"
 num = "0.4"
 itertools = "0.15.0"
