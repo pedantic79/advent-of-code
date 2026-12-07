@@ -21,6 +21,14 @@ impl<const N: usize> std::fmt::Debug for SStr<N> {
     }
 }
 
+impl<const N: usize> std::fmt::Display for SStr<N> {
+    /// Writes the logical string, without the trailing null (`\0`) padding.
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // `\0` is ASCII, so the first null byte is always a char boundary.
+        f.pad(&self.as_str()[..self.len()])
+    }
+}
+
 impl<const N: usize> SStr<N> {
     /// Returns the inner buffer as a string slice `&str` of length `N`.
     ///
@@ -184,5 +192,15 @@ mod tests {
     fn test_sstr_formatting() {
         let sstr: SStr<3> = SStr::from("abc");
         assert_eq!(format!("{:?}", sstr), "abc");
+        assert_eq!(sstr.to_string(), "abc");
+    }
+
+    #[test]
+    fn display_omits_null_padding() {
+        let sstr = SStr::<6>::from("ab");
+
+        assert_eq!(sstr.to_string(), "ab");
+        assert_eq!(format!("[{sstr:>4}]"), "[  ab]");
+        assert_eq!(SStr::<3>::from("").to_string(), "");
     }
 }
