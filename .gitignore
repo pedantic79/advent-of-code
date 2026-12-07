@@ -3,3 +3,4 @@ perf.data
 perf.data.old
 profile.json.gz
 profile.json
+.z3-trace

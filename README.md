@@ -28,6 +28,7 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 | 4 | [Perilous Pier](https://adventofcode.com/2026/day/4) | [day04.rs](src/y2026/day04.rs) |
 | 5 | [Rhythmic Factory](https://adventofcode.com/2026/day/5) | [day05.rs](src/y2026/day05.rs) |
 | 6 | [Obscured Airfield](https://adventofcode.com/2026/day/6) | [day06.rs](src/y2026/day06.rs) |
+| 7 | [Lava Flows](https://adventofcode.com/2026/day/7) | [day07.rs](src/y2026/day07.rs) |
 <!-- aoc:2026:insert-before -->
 
 </details>
@@ -266,8 +267,11 @@ Each event year is a module under `src/yYYYY/`, and shared utilities live in
 
 ## Usage
 
-Requires Rust 1.94 or newer. Run `cargo test --locked --all-features` to test the
-solutions and shared utilities.
+Requires Rust 1.94 or newer and the Z3 development library (4.13.3 or newer).
+Install Z3 with `brew install z3 pkgconf` on macOS or
+`sudo apt-get install libz3-dev pkg-config` on Ubuntu 26.04.
+
+Run `cargo test --locked --all-features` to test the solutions and shared utilities.
 
 Install the runner with `cargo install aoc-harness-cli --version 0.7.1 --locked`.
 Run these commands from this directory.
